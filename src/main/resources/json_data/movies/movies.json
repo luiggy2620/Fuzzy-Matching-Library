@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "John Wick",
+        "description": "John Wick es una película de acción y thriller estadounidense de 2014 dirigida por Chad Stahelski y escrita por Derek Kolstad. Keanu Reeves protagoniza a John Wick, un legendario asesino a sueldo que sale de su retiro para buscar venganza contra los hombres que mataron a su perro, un regalo final de su esposa recientemente fallecida.",
+        "durationTime": "101 minutes",
+        "category": "Action, Crime, Thriller",
+        "languages": "English",
+        "ageClassification": {
+            "minAge": "18",
+            "maxAge": "25"
+        }
+    },
+    {
+        "id": 2,
+        "name": "John Wick 2",
+        "description": "John Wick: Chapter 2 es una película de acción y thriller neo-noir estadounidense de 2017 dirigida por Chad Stahelski y escrita por Derek Kolstad. La película es una secuela de John Wick (2014) y la segunda entrega de la franquicia de John Wick. En la película, el asesino a sueldo retirado John Wick se ve obligado a volver a su antigua vida para cumplir un pacto de sangre con el señor del crimen Santino D'Antonio (Scamarcio).",
+        "durationTime": "122 minutes",
+        "category": "Action, Crime, Thriller",
+        "languages": "English",
+        "ageClassification": {
+            "minAge": "18",
+            "maxAge": "25"
+        }
+    }
+]
