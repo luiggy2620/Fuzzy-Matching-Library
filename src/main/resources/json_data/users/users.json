@@ -3,10 +3,16 @@
         "id": 1,
         "name": "Maria Carmen Rosa Valverde",
         "age": 23,
-        "categoryFrequencyList": {
-            "Action": 10,
-            "Crime": 5
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Crime",
+                "frequency": 5
+            }
+        ],
         "languages": ["English", "Spanish", "French"],
         "rankOfTime": 120
     },
@@ -14,10 +20,16 @@
         "id": 2,
         "name": "Pedro Mario Castillo Zanches",
         "age": 25,
-        "categoryFrequencyList": {
-            "Action": 8,
-            "Crime": 9
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 8
+            },
+            {
+                "category": "Crime",
+                "frequency": 9
+            }
+        ],
         "languages": ["English", "Spanish"],
         "rankOfTime": 150
     },
@@ -25,10 +37,16 @@
         "id": 3,
         "name": "Ana Sofia Martinez Lopez",
         "age": 28,
-        "categoryFrequencyList": {
-            "Comedy": 15,
-            "Romance": 7
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 15
+            },
+            {
+                "category": "Romance",
+                "frequency": 7
+            }
+        ],
         "languages": ["English", "Spanish", "Portuguese"],
         "rankOfTime": 110
     },
@@ -36,10 +54,16 @@
         "id": 4,
         "name": "Javier Fernandez Garcia",
         "age": 30,
-        "categoryFrequencyList": {
-            "Drama": 12,
-            "Romance": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 12
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
         "languages": ["English", "Spanish", "Italian"],
         "rankOfTime": 135
     },
@@ -47,10 +71,16 @@
         "id": 5,
         "name": "Luisa Ramirez",
         "age": 24,
-        "categoryFrequencyList": {
-            "Terror": 10,
-            "Action": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Action",
+                "frequency": 8
+            }
+        ],
         "languages": ["English", "Spanish", "Arab"],
         "rankOfTime": 125
     },
@@ -58,10 +88,16 @@
         "id": 6,
         "name": "Diego Lopez",
         "age": 27,
-        "categoryFrequencyList": {
-            "Adventure": 10,
-            "Science_Fiction": 6
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Adventure",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 6
+            }
+        ],
         "languages": ["Russian", "Mandarin Chinese", "Russian"],
         "rankOfTime": 140
     },
@@ -69,10 +105,16 @@
         "id": 7,
         "name": "Valentina Rodriguez",
         "age": 29,
-        "categoryFrequencyList": {
-            "Comedy": 12,
-            "Drama": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 12
+            },
+            {
+                "category": "Drama",
+                "frequency": 8
+            }
+        ],
         "languages": ["Hindi", "Spanish", "French"],
         "rankOfTime": 130
     },
@@ -80,10 +122,16 @@
         "id": 8,
         "name": "Carlos Perez",
         "age": 26,
-        "categoryFrequencyList": {
-            "Documentary": 10,
-            "Animation": 7
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Documentary",
+                "frequency": 10
+            },
+            {
+                "category": "Animation",
+                "frequency": 7
+            }
+        ],
         "languages": ["Turkish", "Dutch", "Japanese"],
         "rankOfTime": 115
     },
@@ -91,10 +139,16 @@
         "id": 9,
         "name": "Marta Fernandez",
         "age": 31,
-        "categoryFrequencyList": {
-            "Comedy": 9,
-            "Romance": 9
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 9
+            },
+            {
+                "category": "Romance",
+                "frequency": 9
+            }
+        ],
         "languages": ["English", "Bengali", "Turkish"],
         "rankOfTime": 145
     },
@@ -102,10 +156,16 @@
         "id": 10,
         "name": "Juan Carlos Sanchez",
         "age": 33,
-        "categoryFrequencyList": {
-            "Science_Fiction": 12,
-            "Action": 6
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Science_Fiction",
+                "frequency": 12
+            },
+            {
+                "category": "Action",
+                "frequency": 6
+            }
+        ],
         "languages": ["English", "Japanese", "Bengali"],
         "rankOfTime": 155
     },
@@ -113,10 +173,16 @@
         "id": 11,
         "name": "Amit Patel",
         "age": 29,
-        "categoryFrequencyList": {
-            "Action": 10,
-            "Science_Fiction": 5
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 5
+            }
+        ],
         "languages": ["English", "Hindi", "Spanish"],
         "rankOfTime": 120
     },
@@ -124,10 +190,16 @@
         "id": 12,
         "name": "Li Wei",
         "age": 26,
-        "categoryFrequencyList": {
-            "Comedy": 8,
-            "Drama": 9
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 8
+            },
+            {
+                "category": "Drama",
+                "frequency": 9
+            }
+        ],
         "languages": ["English", "Mandarin Chinese"],
         "rankOfTime": 150
     },
@@ -135,10 +207,16 @@
         "id": 13,
         "name": "Maria da Silva",
         "age": 32,
-        "categoryFrequencyList": {
-            "Action": 12,
-            "Documentary": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 12
+            },
+            {
+                "category": "Documentary",
+                "frequency": 8
+            }
+        ],
         "languages": ["Portuguese"],
         "rankOfTime": 110
     },
@@ -146,10 +224,16 @@
         "id": 14,
         "name": "Alexei Petrov",
         "age": 35,
-        "categoryFrequencyList": {
-            "Science_Fiction": 10,
-            "Action": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Science_Fiction",
+                "frequency": 10
+            },
+            {
+                "category": "Action",
+                "frequency": 8
+            }
+        ],
         "languages": ["Russian", "English", "French"],
         "rankOfTime": 130
     },
@@ -157,10 +241,16 @@
         "id": 15,
         "name": "Fatima Ali",
         "age": 27,
-        "categoryFrequencyList": {
-            "Terror": 10,
-            "Action": 10
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Action",
+                "frequency": 10
+            }
+        ],
         "languages": ["Arabic", "English", "Japanese", "French"],
         "rankOfTime": 125
     },
@@ -168,10 +258,16 @@
         "id": 16,
         "name": "Rajesh Kumar",
         "age": 30,
-        "categoryFrequencyList": {
-            "Romance": 12,
-            "Comedy": 6
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Romance",
+                "frequency": 12
+            },
+            {
+                "category": "Comedy",
+                "frequency": 6
+            }
+        ],
         "languages": ["Hindi", "English", "Urdu", "Dutch"],
         "rankOfTime": 140
     },
@@ -179,10 +275,16 @@
         "id": 17,
         "name": "Ling Yao",
         "age": 24,
-        "categoryFrequencyList": {
-            "Action": 10,
-            "Adventure": 5
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 5
+            }
+        ],
         "languages": ["Mandarin Chinese", "English", "French"],
         "rankOfTime": 115
     },
@@ -190,10 +292,16 @@
         "id": 18,
         "name": "Antonio Gomez",
         "age": 33,
-        "categoryFrequencyList": {
-            "Comedy": 9,
-            "Drama": 9
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 9
+            },
+            {
+                "category": "Drama",
+                "frequency": 9
+            }
+        ],
         "languages": ["Spanish", "English", "Portuguese", "Arab", "Italian"],
         "rankOfTime": 145
     },
@@ -201,10 +309,16 @@
         "id": 19,
         "name": "Elena Ivanova",
         "age": 28,
-        "categoryFrequencyList": {
-            "Drama": 12,
-            "Romance": 8
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 12
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
         "languages": ["Russian", "English", "Spanish"],
         "rankOfTime": 155
     },
@@ -212,10 +326,16 @@
         "id": 20,
         "name": "Mohammed Rahman",
         "age": 31,
-        "categoryFrequencyList": {
-            "Terror": 10,
-            "Thriller": 5
-        },
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 5
+            }
+        ],
         "languages": ["Urdu", "English", "Hindi"],
         "rankOfTime": 135
     }
