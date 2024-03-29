@@ -2,7 +2,7 @@
     {
         "id": 1,
         "name": "Maria Carmen Rosa Valverde",
-        "age": 23,
+        "birthdate": "1990-03-15",
         "categoryFrequencyList": [
             {
                 "category": "Action",
@@ -19,7 +19,7 @@
     {
         "id": 2,
         "name": "Pedro Mario Castillo Zanches",
-        "age": 25,
+        "birthdate": "1992-07-28",
         "categoryFrequencyList": [
             {
                 "category": "Action",
@@ -36,7 +36,7 @@
     {
         "id": 3,
         "name": "Ana Sofia Martinez Lopez",
-        "age": 28,
+        "birthdate": "1994-11-10",
         "categoryFrequencyList": [
             {
                 "category": "Comedy",
@@ -53,7 +53,7 @@
     {
         "id": 4,
         "name": "Javier Fernandez Garcia",
-        "age": 30,
+        "birthdate": "1996-04-22",
         "categoryFrequencyList": [
             {
                 "category": "Drama",
@@ -70,7 +70,7 @@
     {
         "id": 5,
         "name": "Luisa Ramirez",
-        "age": 24,
+        "birthdate": "1998-09-05",
         "categoryFrequencyList": [
             {
                 "category": "Terror",
@@ -87,7 +87,7 @@
     {
         "id": 6,
         "name": "Diego Lopez",
-        "age": 27,
+        "birthdate": "2000-12-17",
         "categoryFrequencyList": [
             {
                 "category": "Adventure",
@@ -104,7 +104,7 @@
     {
         "id": 7,
         "name": "Valentina Rodriguez",
-        "age": 29,
+        "birthdate": "2002-05-30",
         "categoryFrequencyList": [
             {
                 "category": "Comedy",
@@ -121,7 +121,7 @@
     {
         "id": 8,
         "name": "Carlos Perez",
-        "age": 26,
+        "birthdate": "2004-10-12",
         "categoryFrequencyList": [
             {
                 "category": "Documentary",
@@ -138,7 +138,7 @@
     {
         "id": 9,
         "name": "Marta Fernandez",
-        "age": 31,
+        "birthdate": "2006-02-24",
         "categoryFrequencyList": [
             {
                 "category": "Comedy",
@@ -155,7 +155,7 @@
     {
         "id": 10,
         "name": "Juan Carlos Sanchez",
-        "age": 33,
+        "birthdate": "2008-07-07",
         "categoryFrequencyList": [
             {
                 "category": "Science_Fiction",
@@ -172,7 +172,7 @@
     {
         "id": 11,
         "name": "Amit Patel",
-        "age": 29,
+        "birthdate": "2010-11-19",
         "categoryFrequencyList": [
             {
                 "category": "Action",
@@ -189,7 +189,7 @@
     {
         "id": 12,
         "name": "Li Wei",
-        "age": 26,
+        "birthdate": "2012-04-02",
         "categoryFrequencyList": [
             {
                 "category": "Comedy",
@@ -206,7 +206,7 @@
     {
         "id": 13,
         "name": "Maria da Silva",
-        "age": 32,
+        "birthdate": "2014-08-15",
         "categoryFrequencyList": [
             {
                 "category": "Action",
@@ -223,7 +223,7 @@
     {
         "id": 14,
         "name": "Alexei Petrov",
-        "age": 35,
+        "birthdate": "2016-01-27",
         "categoryFrequencyList": [
             {
                 "category": "Science_Fiction",
@@ -240,7 +240,7 @@
     {
         "id": 15,
         "name": "Fatima Ali",
-        "age": 27,
+        "birthdate": "2018-06-10",
         "categoryFrequencyList": [
             {
                 "category": "Terror",
@@ -257,7 +257,7 @@
     {
         "id": 16,
         "name": "Rajesh Kumar",
-        "age": 30,
+        "birthdate": "2020-10-22",
         "categoryFrequencyList": [
             {
                 "category": "Romance",
@@ -274,7 +274,7 @@
     {
         "id": 17,
         "name": "Ling Yao",
-        "age": 24,
+        "birthdate": "1991-02-08",
         "categoryFrequencyList": [
             {
                 "category": "Action",
@@ -291,7 +291,7 @@
     {
         "id": 18,
         "name": "Antonio Gomez",
-        "age": 33,
+        "birthdate": "1993-06-21",
         "categoryFrequencyList": [
             {
                 "category": "Comedy",
@@ -308,7 +308,7 @@
     {
         "id": 19,
         "name": "Elena Ivanova",
-        "age": 28,
+        "birthdate": "1995-10-03",
         "categoryFrequencyList": [
             {
                 "category": "Drama",
@@ -325,7 +325,7 @@
     {
         "id": 20,
         "name": "Mohammed Rahman",
-        "age": 31,
+        "birthdate": "1997-03-16",
         "categoryFrequencyList": [
             {
                 "category": "Terror",
@@ -338,5 +338,1025 @@
         ],
         "languages": ["Urdu", "English", "Hindi"],
         "rankOfTime": 135
+    },
+    {
+        "id": 21,
+        "name": "Li Na",
+        "birthdate": "1999-08-25",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 5
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "French"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 22,
+        "name": "Sofia Costa",
+        "birthdate": "2001-12-07",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Portuguese", "Spanish", "English"],
+        "rankOfTime": 145
+    },
+    {
+        "id": 23,
+        "name": "Rakesh Singh",
+        "birthdate": "2003-05-19",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 12
+            },
+            {
+                "category": "Action",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Hindi", "English", "French"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 24,
+        "name": "Elena Petrova",
+        "birthdate": "2005-10-01",
+        "categoryFrequencyList": [
+            {
+                "category": "Thriller",
+                "frequency": 10
+            },
+            {
+                "category": "Mystery",
+                "frequency": 5
+            }
+        ],
+        "languages": ["Russian", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 25,
+        "name": "Marco Rossi",
+        "birthdate": "2007-02-13",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Italian", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 26,
+        "name": "Ahmed Hassan",
+        "birthdate": "2009-07-24",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 27,
+        "name": "Chen Wei",
+        "birthdate": "2011-11-05",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 12
+            },
+            {
+                "category": "Adventure",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "Spanish"],
+        "rankOfTime": 150
+    },
+    {
+        "id": 28,
+        "name": "Rosa Lopez",
+        "birthdate": "2013-04-17",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 9
+            }
+        ],
+        "languages": ["Spanish", "English", "Portuguese"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 29,
+        "name": "Yuri Ivanov",
+        "birthdate": "2015-09-29",
+        "categoryFrequencyList": [
+            {
+                "category": "Science_Fiction",
+                "frequency": 10
+            },
+            {
+                "category": "Action",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Russian", "English", "Japanese"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 30,
+        "name": "Aya Takahashi",
+        "birthdate": "2017-02-10",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Japanese", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 31,
+        "name": "Carlos dos Santos",
+        "birthdate": "2019-07-22",
+        "categoryFrequencyList": [
+            {
+                "category": "Documentary",
+                "frequency": 10
+            },
+            {
+                "category": "Biography",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 32,
+        "name": "Sophie Dubois",
+        "birthdate": "2021-12-14",
+        "categoryFrequencyList": [
+            {
+                "category": "Romance",
+                "frequency": 10
+            },
+            {
+                "category": "Comedy",
+                "frequency": 8
+            }
+        ],
+        "languages": ["French", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 33,
+        "name": "Ravi Patel",
+        "birthdate": "1991-05-30",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 12
+            },
+            {
+                "category": "Drama",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Hindi", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 34,
+        "name": "Elena Rossi",
+        "birthdate": "1993-10-11",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Italian", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 35,
+        "name": "Dong Wei",
+        "birthdate": "1995-03-23",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 5
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "French"],
+        "rankOfTime": 115
+    },
+    {
+        "id": 36,
+        "name": "Amir Khan",
+        "birthdate": "1997-08-05",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Urdu", "English", "Hindi"],
+        "rankOfTime": 120
+    },
+    {
+        "id": 37,
+        "name": "Olga Ivanova",
+        "birthdate": "1999-01-17",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Russian", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 38,
+        "name": "Mohammed Ali",
+        "birthdate": "2001-06-28",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 39,
+        "name": "Chihiro Yamamoto",
+        "birthdate": "2003-12-10",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 40,
+        "name": "Maria Costa",
+        "birthdate": "2005-05-22",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 41,
+        "name": "Linh Nguyen",
+        "birthdate": "2007-10-03",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Vietnamese", "English", "French"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 42,
+        "name": "Elena Santos",
+        "birthdate": "2009-03-15",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Spanish", "English", "Portuguese"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 43,
+        "name": "Ahmed Ali",
+        "birthdate": "2011-08-26",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 44,
+        "name": "Yuki Tanaka",
+        "birthdate": "2013-02-07",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 45,
+        "name": "Luca Moretti",
+        "birthdate": "2015-07-19",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 46,
+        "name": "Thanya Pham",
+        "birthdate": "2017-12-30",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Vietnamese", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 47,
+        "name": "Diego Fernandez",
+        "birthdate": "2019-06-10",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Spanish", "English", "Italian"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 48,
+        "name": "Sara Almeida",
+        "birthdate": "2020-11-22",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 49,
+        "name": "Jin Park",
+        "birthdate": "1992-04-05",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 12
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Korean", "English", "Japanese"],
+        "rankOfTime": 145
+    },
+    {
+        "id": 50,
+        "name": "Maria Gonzalez",
+        "birthdate": "1994-09-17",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Spanish", "English", "French"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 51,
+        "name": "Chen Wei",
+        "birthdate": "1996-02-28",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 52,
+        "name": "Fatima Khan",
+        "birthdate": "1998-08-12",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 53,
+        "name": "Yuri Ivanov",
+        "birthdate": "2000-01-24",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Russian", "English", "Japanese"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 54,
+        "name": "Kaori Suzuki",
+        "birthdate": "2002-07-06",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 55,
+        "name": "Luca Bianchi",
+        "birthdate": "2004-12-18",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 56,
+        "name": "Amit Patel",
+        "birthdate": "2007-05-02",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Hindi", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 57,
+        "name": "Maria Costa",
+        "birthdate": "2009-10-14",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 58,
+        "name": "Ali Hassan",
+        "birthdate": "2011-03-26",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 59,
+        "name": "Yuki Tanaka",
+        "birthdate": "2013-09-07",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 60,
+        "name": "Giuseppe Romano",
+        "birthdate": "2015-02-19",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 61,
+        "name": "Chen Wei",
+        "birthdate": "2017-07-03",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 62,
+        "name": "Fatima Khan",
+        "birthdate": "2019-01-12",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 63,
+        "name": "Yuri Ivanov",
+        "birthdate": "2021-06-24",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Russian", "English", "Japanese"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 64,
+        "name": "Kaori Suzuki",
+        "birthdate": "2023-12-06",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 65,
+        "name": "Luca Bianchi",
+        "birthdate": "2025-05-18",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 66,
+        "name": "Amit Patel",
+        "birthdate": "2027-10-02",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Hindi", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 67,
+        "name": "Maria Costa",
+        "birthdate": "2029-03-14",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 68,
+        "name": "Ali Hassan",
+        "birthdate": "2031-08-25",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 69,
+        "name": "Yuki Tanaka",
+        "birthdate": "2033-02-06",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 70,
+        "name": "Giuseppe Romano",
+        "birthdate": "2035-07-18",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 71,
+        "name": "Chen Wei",
+        "birthdate": "2037-12-03",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Mandarin Chinese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 72,
+        "name": "Fatima Khan",
+        "birthdate": "2039-05-11",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 73,
+        "name": "Yuri Ivanov",
+        "birthdate": "2041-10-23",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Science_Fiction",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Russian", "English", "Japanese"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 74,
+        "name": "Kaori Suzuki",
+        "birthdate": "2043-04-05",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 75,
+        "name": "Luca Bianchi",
+        "birthdate": "2045-09-17",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 76,
+        "name": "Amit Patel",
+        "birthdate": "2047-02-28",
+        "categoryFrequencyList": [
+            {
+                "category": "Action",
+                "frequency": 10
+            },
+            {
+                "category": "Adventure",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Hindi", "English", "Spanish"],
+        "rankOfTime": 125
+    },
+    {
+        "id": 77,
+        "name": "Maria Costa",
+        "birthdate": "2049-08-10",
+        "categoryFrequencyList": [
+            {
+                "category": "Drama",
+                "frequency": 10
+            },
+            {
+                "category": "Romance",
+                "frequency": 8
+            }
+        ],
+        "languages": ["Portuguese", "English", "Spanish"],
+        "rankOfTime": 130
+    },
+    {
+        "id": 78,
+        "name": "Ali Hassan",
+        "birthdate": "2051-01-22",
+        "categoryFrequencyList": [
+            {
+                "category": "Terror",
+                "frequency": 10
+            },
+            {
+                "category": "Thriller",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Arabic", "English", "French"],
+        "rankOfTime": 135
+    },
+    {
+        "id": 79,
+        "name": "Yuki Tanaka",
+        "birthdate": "2053-07-04",
+        "categoryFrequencyList": [
+            {
+                "category": "Animation",
+                "frequency": 12
+            },
+            {
+                "category": "Fantasy",
+                "frequency": 7
+            }
+        ],
+        "languages": ["Japanese", "English", "Spanish"],
+        "rankOfTime": 140
+    },
+    {
+        "id": 80,
+        "name": "Giuseppe Romano",
+        "birthdate": "2055-12-16",
+        "categoryFrequencyList": [
+            {
+                "category": "Comedy",
+                "frequency": 10
+            },
+            {
+                "category": "Drama",
+                "frequency": 6
+            }
+        ],
+        "languages": ["Italian", "English", "Spanish"],
+        "rankOfTime": 125
     }
 ]
