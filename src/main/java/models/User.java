@@ -1,46 +1,21 @@
 package models;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 public class User {
     private int id;
     private String name;
-    private int age;
-    private Map<String, Integer> categoryFrequencyList;
+    private String birthdate;
+    private ArrayList<Category> categoryFrequencyList;
     private ArrayList<String> languages;
     private int rankOfTime;
 
-    public User(int id, String name, int age, Map<String, Integer> categoryFrequencyList, ArrayList<String> languages, int rankOfTime) {
+    public User(int id, String name, String birthdate, ArrayList<Category> categoryFrequencyList, ArrayList<String> languages, int rankOfTime) {
         this.id = id;
         this.name = name;
-        this.age = age;
+        this.birthdate = birthdate;
         this.categoryFrequencyList = categoryFrequencyList;
         this.languages = languages;
-        this.rankOfTime = rankOfTime;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public void setCategoryFrequencyList(Map<String, Integer> categoryFrequencyList) {
-        this.categoryFrequencyList = categoryFrequencyList;
-    }
-
-    public void setLanguages(ArrayList<String> languages) {
-        this.languages = languages;
-    }
-
-    public void setRankOfTime(int rankOfTime) {
         this.rankOfTime = rankOfTime;
     }
 
@@ -48,27 +23,51 @@ public class User {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
     }
 
-    public int getAge() {
-        return age;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public Map<String, Integer> getCategoryFrequencyList() {
+    public String getBirthdate() {
+        return birthdate;
+    }
+
+    public void setBirthdate(String birthdate) {
+        this.birthdate = birthdate;
+    }
+
+    public ArrayList<Category> getCategoryFrequencyList() {
         return categoryFrequencyList;
+    }
+
+    public void setCategoryFrequencyList(ArrayList<Category> categoryFrequencyList) {
+        this.categoryFrequencyList = categoryFrequencyList;
     }
 
     public ArrayList<String> getLanguages() {
         return languages;
     }
 
+    public void setLanguages(ArrayList<String> languages) {
+        this.languages = languages;
+    }
+
     public int getRankOfTime() {
         return rankOfTime;
     }
 
+    public void setRankOfTime(int rankOfTime) {
+        this.rankOfTime = rankOfTime;
+    }
+
     public void addWatchedMovie(String category, int frequency) {
-        categoryFrequencyList.put(category, frequency);
+        categoryFrequencyList.add(new Category(category, frequency));
     }
 }

@@ -1,18 +1,15 @@
 package models;
 
-import java.util.ArrayList;
-import java.util.Map;
-
 public class Movie {
     private int id;
     private String name;
-    private int description;
-    private String durationTime;
-    private String category;
+    private String description;
+    private int durationTime;
+    private String[] category;
     private String[] languages;
     private AgeClassification ageClassification;
 
-    public Movie(int id, String name, int description, String durationTime, String category, String[] languages, AgeClassification ageClassification) {
+    public Movie(int id, String name, String description, int durationTime, String[] category, String[] languages, AgeClassification ageClassification) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -30,15 +27,15 @@ public class Movie {
         return name;
     }
 
-    public int getDescription() {
+    public String getDescription() {
         return description;
     }
 
-    public String getDurationTime() {
+    public int getDurationTime() {
         return durationTime;
     }
 
-    public String getCategory() {
+    public String[] getCategory() {
         return category;
     }
 
@@ -58,15 +55,15 @@ public class Movie {
         this.name = name;
     }
 
-    public void setDescription(int description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
-    public void setDurationTime(String durationTime) {
+    public void setDurationTime(int durationTime) {
         this.durationTime = durationTime;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(String[] category) {
         this.category = category;
     }
 

@@ -6,6 +6,11 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import com.intuit.fuzzymatcher.domain.Document;
+import com.intuit.fuzzymatcher.domain.Element;
+import static com.intuit.fuzzymatcher.domain.ElementType.*;
+
+
 import models.AgeClassification;
 import models.Movie;
 import utils.file_readers.json_reader.JsonReader;
@@ -25,14 +30,18 @@ public class MovieLoader {
         for (JSONObject movieJson : movieData) {
             int id = movieJson.getInt("id");
             String name = movieJson.getString("name");
-            int description = movieJson.getInt("description");
-            String durationTime = movieJson.getString("durationTime");
-            String category = movieJson.getString("category");
-            JSONArray languagesJson = movieJson.getJSONArray("languages");
-            String[] languages = new String[languagesJson.length()];
-            for (int i = 0; i < languagesJson.length(); i++) {
-                languages[i] = languagesJson.getString(i);
-            }
+            String description = movieJson.getString("description");
+            int durationTime = movieJson.getInt("durationTime");
+            JSONArray categoryJsonArray = movieJson.getJSONArray("category");
+            String[] category = new String[categoryJsonArray.length()];
+            for (int i = 0; i < categoryJsonArray.length(); i++) {
+                category[i] = categoryJsonArray.getString(i);
+                }           
+                JSONArray languagesJsonArray = movieJson.getJSONArray("languages");
+                String[] languages = new String[languagesJsonArray.length()];
+                for (int i = 0; i < languagesJsonArray.length(); i++) {
+                    languages[i] = languagesJsonArray.getString(i);
+                }
             JSONObject ageClassificationJson = movieJson.getJSONObject("ageClassification");
             int minAge = ageClassificationJson.getInt("minAge");
             int maxAge = ageClassificationJson.getInt("maxAge");
@@ -43,8 +52,42 @@ public class MovieLoader {
         }
     }
 
+    private Document movieToDocument(Movie movie) {
+        Document document = new Document.Builder(movie.getId() + "")
+                .addElement(new Element.Builder<String>().setValue(movie.getName())
+                    .setType(TEXT)
+                    .createElement())
+                .addElement(new Element.Builder<String>().setValue(movie.getDescription())
+                    .setType(TEXT)
+                    .createElement())
+                .addElement(new Element.Builder<Integer>().setValue(movie.getDurationTime())
+                    .setType(TEXT)
+                    .createElement())
+                .addElement(new Element.Builder<String[]>().setValue(movie.getCategory())
+                    .setType(TEXT)
+                    .createElement())
+                .addElement(new Element.Builder<String[]>().setValue(movie.getLanguages())
+                    .setType(TEXT)
+                    .createElement())
+                .addElement(new Element.Builder<AgeClassification>().setValue(movie.getAgeClassification())
+                    .setType(TEXT)
+                    .createElement())
+                
+            .createDocument();
+            return document;
+        }                            
+
+    public List<Document> moviesToDocumentList() {
+            List<Document> documents = new ArrayList<>();
+    
+            for (Movie movie : movies) {
+                Document document = movieToDocument(movie);
+                documents.add(document);
+            }
+            return documents;
+        }
+
     public List<Movie> getMovies() {
         return movies;
     }
-
 }
