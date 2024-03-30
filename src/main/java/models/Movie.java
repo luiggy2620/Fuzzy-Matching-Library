@@ -1,13 +1,16 @@
 package models;
 
+import lombok.Getter;
+import lombok.Setter;
+
 public class Movie {
-    private int id;
-    private String name;
-    private String description;
-    private int durationTime;
-    private String[] category;
-    private String[] languages;
-    private AgeClassification ageClassification;
+    private @Getter @Setter int id;
+    private @Getter @Setter String name;
+    private @Getter @Setter String description;
+    private @Getter @Setter int durationTime;
+    private @Getter @Setter String[] category;
+    private @Getter @Setter String[] languages;
+    private @Getter @Setter AgeClassification ageClassification;
 
     public Movie(int id, String name, String description, int durationTime, String[] category, String[] languages, AgeClassification ageClassification) {
         this.id = id;
@@ -19,59 +22,5 @@ public class Movie {
         this.ageClassification = ageClassification;
     }
 
-    public int getId() {
-        return id;
-    }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public int getDurationTime() {
-        return durationTime;
-    }
-
-    public String[] getCategory() {
-        return category;
-    }
-
-    public String[] getLanguages() {
-        return languages;
-    }
-
-    public AgeClassification getAgeClassification() {
-        return ageClassification;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setDurationTime(int durationTime) {
-        this.durationTime = durationTime;
-    }
-
-    public void setCategory(String[] category) {
-        this.category = category;
-    }
-
-    public void setLanguages(String[] languages) {
-        this.languages = languages;
-    }
-
-    public void setAgeClassification(AgeClassification ageClassification) {
-        this.ageClassification = ageClassification;
-    }
 }
