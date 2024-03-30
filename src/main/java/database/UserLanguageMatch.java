@@ -35,22 +35,32 @@ public class UserLanguageMatch {
      */
     public List<Document> getUsersWithSpecificLanguages(List<String> targetLanguages) {
         List<Document> documents = userLoader.usersToDocumentList();
-        List<Document> usersWithSpecificLanguages = new ArrayList<>();
+        List<Document> usersWithAllLanguages = new ArrayList<>();
+        List<Document> usersWithAnyLanguage = new ArrayList<>();
+        List<Document> usersWithOneLanguage = new ArrayList<>();
 
         for (Document user : documents) {
-            Set<Element> languageElements = user.getElements().stream()
+            List<String> userLanguages = (List<String>) user.getElements().stream()
                     .filter(e -> e.getElementClassification().getElementType() == ElementType.TEXT)
                     .filter(e -> e.getValue() instanceof List)
-                    .filter(e -> ((List<String>) e.getValue()).containsAll(targetLanguages))
-                    .collect(Collectors.toSet());
+                    .findFirst()
+                    .map(Element::getValue)
+                    .orElse(new ArrayList<>());
 
-            if (!languageElements.isEmpty()) {
-                usersWithSpecificLanguages.add(user);
+            if (userLanguages.containsAll(targetLanguages)) {
+                usersWithAllLanguages.add(user);
+            } else if (userLanguages.stream().anyMatch(targetLanguages::contains)) {
+                usersWithAnyLanguage.add(user);
+            } else if (userLanguages.stream().anyMatch(l -> targetLanguages.contains(l))) {
+                usersWithOneLanguage.add(user);
             }
         }
 
-        return usersWithSpecificLanguages;
+        List<Document> result = new ArrayList<>();
+        result.addAll(usersWithAllLanguages);
+        result.addAll(usersWithAnyLanguage);
+        result.addAll(usersWithOneLanguage);
+
+        return result;
     }
-
 }
-
