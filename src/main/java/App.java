@@ -2,7 +2,11 @@ import com.intuit.fuzzymatcher.component.MatchService;
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Match;
+import database.UserLanguageMatch;
+import models.Category;
+import models.User;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -13,26 +17,44 @@ import static com.intuit.fuzzymatcher.domain.ElementType.NAME;
 
 public class App {
     public static void main(String[] args) {
-        String[][] input = {
-                {"1", "Steven Wilson", "45th Avenue 5th st."},
-                {"2", "John Doe", "546 freeman ave"},
-                {"3", "Stephen Wilkson", "45th Ave 5th Street"}
-        };
+//        String[][] input = {
+//                {"1", "Steven Wilson", "45th Avenue 5th st."},
+//                {"2", "John Doe", "546 freeman ave"},
+//                {"3", "Stephen Wilkson", "45th Ave 5th Street"}
+//        };
+//
+//        List<Document> documentList = Arrays.asList(input).stream().map(contact -> {
+//            return new Document.Builder(contact[0])
+//                    .addElement(new Element.Builder<String>().setValue(contact[1]).setType(NAME).createElement())
+//                    .addElement(new Element.Builder<String>().setValue(contact[2]).setType(ADDRESS).createElement())
+//                    .createDocument();
+//        }).collect(Collectors.toList());
+//
+//        MatchService matchService = new MatchService();
+//        Map<String, List<Match<Document>>> result = matchService.applyMatchByDocId(documentList);
+//
+//        result.entrySet().forEach(entry -> {
+//            entry.getValue().forEach(match -> {
+//                System.out.println("Data: " + match.getData() + " Matched With: " + match.getMatchedWith() + " Score: " + match.getScore().getResult());
+//            });
+//        });
+        UserLanguageMatch userLanguageMatch = new UserLanguageMatch();
 
-        List<Document> documentList = Arrays.asList(input).stream().map(contact -> {
-            return new Document.Builder(contact[0])
-                    .addElement(new Element.Builder<String>().setValue(contact[1]).setType(NAME).createElement())
-                    .addElement(new Element.Builder<String>().setValue(contact[2]).setType(ADDRESS).createElement())
-                    .createDocument();
-        }).collect(Collectors.toList());
+        User user = new User(
+                11,
+                "Pablo Martinez",
+                "1984-12-10",
+                new ArrayList<>(Arrays.asList(
+                        new Category("Comedy", 15),
+                        new Category("Romance", 7),
+                        new Category("Science_Fiction", 7)
+                )),
+                new ArrayList<>(Arrays.asList("English")),
+                110
+        );
 
-        MatchService matchService = new MatchService();
-        Map<String, List<Match<Document>>> result = matchService.applyMatchByDocId(documentList);
+        List<Document> users = userLanguageMatch.getUsersWithMatchingLanguages(user);
 
-        result.entrySet().forEach(entry -> {
-            entry.getValue().forEach(match -> {
-                System.out.println("Data: " + match.getData() + " Matched With: " + match.getMatchedWith() + " Score: " + match.getScore().getResult());
-            });
-        });
+        userLanguageMatch.printUsers(users);
     }
 }

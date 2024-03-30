@@ -1,14 +1,15 @@
 package database;
 
-import com.intuit.fuzzymatcher.domain.ElementType;
-import utils.data_loader.UserLoader;
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
+import com.intuit.fuzzymatcher.domain.ElementType;
+import utils.data_loader.UserLoader;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+import models.User;
 
 /**
  * UserLanguageMatch - Matches users based on specific languages.
@@ -20,7 +21,7 @@ import java.util.stream.Collectors;
  */
 public class UserLanguageMatch {
     String jsonPath = "src/main/resources/json_data/users/users.json";
-    private UserLoader userLoader = new UserLoader(jsonPath);
+    private final UserLoader userLoader = new UserLoader(jsonPath);
 
     /**
      * Retrieves a list of users with specific languages.
@@ -40,27 +41,80 @@ public class UserLanguageMatch {
         List<Document> usersWithOneLanguage = new ArrayList<>();
 
         for (Document user : documents) {
-            List<String> userLanguages = (List<String>) user.getElements().stream()
-                    .filter(e -> e.getElementClassification().getElementType() == ElementType.TEXT)
-                    .filter(e -> e.getValue() instanceof List)
-                    .findFirst()
-                    .map(Element::getValue)
-                    .orElse(new ArrayList<>());
+            List<String> userLanguages = getUserLanguages(user);
 
-            if (userLanguages.containsAll(targetLanguages)) {
-                usersWithAllLanguages.add(user);
-            } else if (userLanguages.stream().anyMatch(targetLanguages::contains)) {
-                usersWithAnyLanguage.add(user);
-            } else if (userLanguages.stream().anyMatch(l -> targetLanguages.contains(l))) {
-                usersWithOneLanguage.add(user);
-            }
+            Set<String> matchedLanguages = findMatchedLanguages(userLanguages, targetLanguages);
+
+            classifyUserByMatchedLanguages(user, matchedLanguages, targetLanguages,
+                    usersWithAllLanguages, usersWithAnyLanguage, usersWithOneLanguage);
         }
 
+        return buildResultList(usersWithAllLanguages, usersWithAnyLanguage);
+    }
+
+    private List<String> getUserLanguages(Document user) {
+        return user.getElements().stream()
+                .filter(e -> e.getElementClassification().getElementType() == ElementType.TEXT)
+                .filter(e -> e.getValue() instanceof List)
+                .findFirst()
+                .map(Element::getValue)
+                .map(obj -> (List<String>) obj)
+                .orElse(new ArrayList<>());
+    }
+
+    private Set<String> findMatchedLanguages(List<String> userLanguages, List<String> targetLanguages) {
+        Set<String> matchedLanguages = new HashSet<>();
+        for (String userLanguage : userLanguages) {
+            for (String targetLanguage : targetLanguages) {
+                int distance = LevenshteinDistance.calculate(userLanguage, targetLanguage);
+                if (distance <= 2) {
+                    matchedLanguages.add(userLanguage);
+                    break;
+                }
+            }
+        }
+        return matchedLanguages;
+    }
+
+    private void classifyUserByMatchedLanguages(Document user, Set<String> matchedLanguages,
+                                                List<String> targetLanguages, List<Document> usersWithAllLanguages,
+                                                List<Document> usersWithAnyLanguage, List<Document> usersWithOneLanguage) {
+        if (matchedLanguages.size() == targetLanguages.size()) {
+            usersWithAllLanguages.add(user);
+        } else if (!matchedLanguages.isEmpty()) {
+            usersWithAnyLanguage.add(user);
+        } else {
+            usersWithOneLanguage.add(user);
+        }
+    }
+
+    private List<Document> buildResultList(List<Document> usersWithAllLanguages,
+                                           List<Document> usersWithAnyLanguage) {
         List<Document> result = new ArrayList<>();
         result.addAll(usersWithAllLanguages);
         result.addAll(usersWithAnyLanguage);
-        result.addAll(usersWithOneLanguage);
-
         return result;
+    }
+
+    /**
+     * Obtains users with specific languages based on a given user's languages.
+     *
+     * @param user The user whose languages are used to find matching users.
+     * @return A list of Document objects representing users who have all the specified languages in their profile.
+     */
+    public List<Document> getUsersWithMatchingLanguages(User user) {
+        List<String> userLanguages = user.getLanguages();
+        return getUsersWithSpecificLanguages(userLanguages);
+    }
+
+    /**
+     * Prints the provided list of users.
+     *
+     * @param users The list of users to print.
+     */
+    public void printUsers(List<Document> users) {
+        for (Document matchedUser : users) {
+            System.out.println(matchedUser.toString());
+        }
     }
 }

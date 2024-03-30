@@ -2,6 +2,8 @@ package utils.data_loader;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -67,23 +69,25 @@ public class UserLoader {
     private Document userToDocument(User user) {
         Document document = new Document.Builder(user.getId() + "")
                 .addElement(new Element.Builder<String>().setValue(user.getName())
-                    .setType(TEXT)
-                    .createElement())
+                        .setType(TEXT)
+                        .createElement())
                 .addElement(new Element.Builder<String>().setValue(user.getBirthdate())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<ArrayList<Category>>().setValue(user.getCategoryFrequencyList())
-                    .setType(TEXT)
-                    .createElement())
+                        .setType(TEXT)
+                        .createElement())
+                .addElement(new Element.Builder<String>().setValue(user.getCategoryFrequencyList().stream()
+                                .map(category -> category.getCategory() + ": " + category.getFrequency())
+                                .collect(Collectors.joining(", ")))
+                        .setType(TEXT)
+                        .createElement())
                 .addElement(new Element.Builder<ArrayList<String>>().setValue(user.getLanguages())
-                    .setType(TEXT)
-                    .createElement())
+                        .setType(TEXT)
+                        .createElement())
                 .addElement(new Element.Builder<Integer>().setValue(user.getRankOfTime())
-                    .setType(TEXT)
-                    .createElement())
-            .createDocument();
-            return document;
-        }                          
+                        .setType(TEXT)
+                        .createElement())
+                .createDocument();
+        return document;
+    }
     public List<Document> usersToDocumentList() {
             List<Document> documents = new ArrayList<>();
     
