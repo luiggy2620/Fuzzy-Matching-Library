@@ -1,8 +1,8 @@
-package database;
+package database.algorithms.levenshteinDistance;
 
 public class LevenshteinDistance {
 
-    public static int calculate(String s1, String s2) {
+    public static int findTheLevenshteinDistance(String s1, String s2) {
         int[][] dp = new int[s1.length() + 1][s2.length() + 1];
 
         for (int i = 0; i <= s1.length(); i++) {

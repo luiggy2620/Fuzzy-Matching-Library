@@ -3,6 +3,7 @@ package database;
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.ElementType;
+import database.algorithms.levenshteinDistance.LevenshteinDistance;
 import utils.data_loader.UserLoader;
 
 import java.util.ArrayList;
@@ -11,29 +12,10 @@ import java.util.List;
 import java.util.Set;
 import models.User;
 
-/**
- * UserLanguageMatch - Matches users based on specific languages.
- *
- * <p>
- * This class provides functionality to match users based on a given list of target languages.
- * It initializes a UserLoader object to load user data from a JSON file.
- * </p>
- */
 public class UserLanguageMatch {
     String jsonPath = "src/main/resources/json_data/users/users.json";
     private final UserLoader userLoader = new UserLoader(jsonPath);
 
-    /**
-     * Retrieves a list of users with specific languages.
-     *
-     * <p>
-     * This method takes a list of target languages as input and returns a list
-     * of Document objects representing users who have all the specified languages in their profile.
-     * </p>
-     *
-     * @param targetLanguages A list of target languages to match users against.
-     * @return A list of Document objects representing users who have all the specified languages in their profile.
-     */
     public List<Document> getUsersWithSpecificLanguages(List<String> targetLanguages) {
         List<Document> documents = userLoader.usersToDocumentList();
         List<Document> usersWithAllLanguages = new ArrayList<>();
@@ -66,7 +48,7 @@ public class UserLanguageMatch {
         Set<String> matchedLanguages = new HashSet<>();
         for (String userLanguage : userLanguages) {
             for (String targetLanguage : targetLanguages) {
-                int distance = LevenshteinDistance.calculate(userLanguage, targetLanguage);
+                int distance = LevenshteinDistance.findTheLevenshteinDistance(userLanguage, targetLanguage);
                 if (distance <= 2) {
                     matchedLanguages.add(userLanguage);
                     break;

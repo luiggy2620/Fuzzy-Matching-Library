@@ -49,7 +49,7 @@ public class App {
                         new Category("Romance", 7),
                         new Category("Science_Fiction", 7)
                 )),
-                new ArrayList<>(Arrays.asList("English")),
+                new ArrayList<>(Arrays.asList("English", "Japanese")),
                 110
         );
 
