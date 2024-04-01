@@ -13,8 +13,7 @@ import java.util.Set;
 import models.User;
 
 public class UserLanguageMatch {
-    String jsonPath = "src/main/resources/json_data/users/users.json";
-    private final UserLoader userLoader = new UserLoader(jsonPath);
+    private final UserLoader userLoader = new UserLoader();
 
     public List<Document> getUsersWithSpecificLanguages(List<String> targetLanguages) {
         List<Document> documents = userLoader.usersToDocumentList();

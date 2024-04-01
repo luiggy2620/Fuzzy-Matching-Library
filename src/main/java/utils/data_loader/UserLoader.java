@@ -19,13 +19,13 @@ import utils.file_readers.json_reader.JsonReader;
 public class UserLoader {
     private List<User> users;
 
-    public UserLoader(String jsonFilePath) {
-        loadUsers(jsonFilePath);
+    public UserLoader() {
+        loadUsers();
     }
 
-    private void loadUsers(String jsonFilePath) {
+    private void loadUsers() {
         users = new ArrayList<>();
-        JsonReader jsonReader = new JsonReader(jsonFilePath);
+        JsonReader jsonReader = new JsonReader("src/main/resources/json_data/users/users.json");
         JSONObject[] userData = jsonReader.read();
 
         for (JSONObject userJson : userData) {
