@@ -18,13 +18,13 @@ import models.Movie;
 public class MovieLoader {
     private List<Movie> movies;
 
-    public MovieLoader(String jsonFilePath) {
-        loadMovies(jsonFilePath);
+    public MovieLoader() {
+        loadMovies();
     }
 
-    private void loadMovies(String jsonFilePath) {
+    private void loadMovies() {
         movies = new ArrayList<>();
-        JsonReader jsonReader = new JsonReader(jsonFilePath);
+        JsonReader jsonReader = new JsonReader("src/main/resources/json_data/movies/movies.json");
         JSONObject[] movieData = jsonReader.read();
 
         for (JSONObject movieJson : movieData) {
