@@ -2,6 +2,7 @@ package com.intuit.fuzzymatcher.function;
 
 import com.intuit.fuzzymatcher.component.Dictionary;
 import com.intuit.fuzzymatcher.util.Utils;
+import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
@@ -13,7 +14,7 @@ import java.util.regex.Pattern;
  * A functional interface to pre-process the elements. These function are applied to element.value String's
  */
 
-public class PreProcessFunction<T>{
+public class PreProcessFunction<T> {
 
     /**
      * Uses Apache commons StringUtils trim method
@@ -128,7 +129,7 @@ public class PreProcessFunction<T>{
      * @return PreProcessFunction
      */
     public static Function numberPreprocessing() {
-        return (obj) ->  {
+        return (obj) -> {
             if (obj instanceof String) {
                 String str = obj.toString();
                 Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
@@ -149,4 +150,19 @@ public class PreProcessFunction<T>{
     public static Function none() {
         return obj -> obj;
     }
+
+    public static Function<Number, String[]> numberInRangePreprocessing(int range) {
+        return (num) -> {
+            String str = num.toString();
+            int pointIndex = str.lastIndexOf('.');
+            String pathWithoutExt = pointIndex != -1 ? str.substring(0, pointIndex) : str;
+            int number = Integer.parseInt(pathWithoutExt);
+            return NumRangeGenerator.generate(number, range);
+        };
+    }
+
+    public static Function<Number, String[]> numberInRangePreprocessing() {
+        return numberInRangePreprocessing(20);
+    }
+
 }
