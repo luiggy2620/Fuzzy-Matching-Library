@@ -1,4 +1,4 @@
-package utils.file_readers;
+package com.intuit.fuzzymatcher.util.file_readers;
 /**
  * This class will store the data of a text file.
  */
