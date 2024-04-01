@@ -12,8 +12,8 @@ import com.intuit.fuzzymatcher.domain.Element;
 import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
 
-import models.AgeClassification;
-import models.Movie;
+import com.intuit.fuzzymatcher.models.AgeClassification;
+import com.intuit.fuzzymatcher.models.Movie;
 
 public class MovieLoader {
     private List<Movie> movies;

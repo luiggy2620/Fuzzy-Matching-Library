@@ -12,8 +12,8 @@ import com.intuit.fuzzymatcher.domain.Element;
 import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
 
-import models.Category;
-import models.User;
+import com.intuit.fuzzymatcher.models.Category;
+import com.intuit.fuzzymatcher.models.User;
 
 public class UserLoader {
     private List<User> users;

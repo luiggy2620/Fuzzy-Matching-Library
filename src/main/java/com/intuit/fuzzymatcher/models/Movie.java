@@ -1,4 +1,4 @@
-package models;
+package com.intuit.fuzzymatcher.models;
 
 import lombok.Getter;
 import lombok.Setter;
