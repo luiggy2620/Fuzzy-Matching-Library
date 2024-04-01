@@ -1,7 +1,11 @@
 package models;
 
+import lombok.*;
+
 import java.util.ArrayList;
 
+@Getter
+@Setter
 public class User {
     private int id;
     private String name;
@@ -16,54 +20,6 @@ public class User {
         this.birthdate = birthdate;
         this.categoryFrequencyList = categoryFrequencyList;
         this.languages = languages;
-        this.rankOfTime = rankOfTime;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getBirthdate() {
-        return birthdate;
-    }
-
-    public void setBirthdate(String birthdate) {
-        this.birthdate = birthdate;
-    }
-
-    public ArrayList<Category> getCategoryFrequencyList() {
-        return categoryFrequencyList;
-    }
-
-    public void setCategoryFrequencyList(ArrayList<Category> categoryFrequencyList) {
-        this.categoryFrequencyList = categoryFrequencyList;
-    }
-
-    public ArrayList<String> getLanguages() {
-        return languages;
-    }
-
-    public void setLanguages(ArrayList<String> languages) {
-        this.languages = languages;
-    }
-
-    public int getRankOfTime() {
-        return rankOfTime;
-    }
-
-    public void setRankOfTime(int rankOfTime) {
         this.rankOfTime = rankOfTime;
     }
 

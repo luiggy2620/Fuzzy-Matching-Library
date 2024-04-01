@@ -1,4 +1,4 @@
-package utils.file_readers;
+package com.intuit.fuzzymatcher.util.file_readers;
 /**
  * This interface was implemented by classes that can read text files to get their data.
  */

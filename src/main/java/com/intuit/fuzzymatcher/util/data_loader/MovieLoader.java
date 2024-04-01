@@ -1,8 +1,9 @@
-package utils.data_loader;
+package com.intuit.fuzzymatcher.util.data_loader;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import com.intuit.fuzzymatcher.util.file_readers.json_reader.JsonReader;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -13,18 +14,17 @@ import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
 import models.AgeClassification;
 import models.Movie;
-import utils.file_readers.json_reader.JsonReader;
 
 public class MovieLoader {
     private List<Movie> movies;
 
-    public MovieLoader(String jsonFilePath) {
-        loadMovies(jsonFilePath);
+    public MovieLoader() {
+        loadMovies();
     }
 
-    private void loadMovies(String jsonFilePath) {
+    private void loadMovies() {
         movies = new ArrayList<>();
-        JsonReader jsonReader = new JsonReader(jsonFilePath);
+        JsonReader jsonReader = new JsonReader("src/main/resources/json_data/movies/movies.json");
         JSONObject[] movieData = jsonReader.read();
 
         for (JSONObject movieJson : movieData) {

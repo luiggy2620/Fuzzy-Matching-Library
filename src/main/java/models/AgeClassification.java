@@ -1,5 +1,9 @@
 package models;
 
+import lombok.*;
+
+@Getter
+@Setter
 public class AgeClassification {
     private int minAge;
     private int maxAge;
@@ -9,19 +13,4 @@ public class AgeClassification {
         this.maxAge = maxAge;
     }
 
-    public int getMinAge() {
-        return minAge;
-    }
-
-    public void setMinAge(int minAge) {
-        this.minAge = minAge;
-    }
-
-    public int getMaxAge() {
-        return maxAge;
-    }
-
-    public void setMaxAge(int maxAge) {
-        this.maxAge = maxAge;
-    }
 }
