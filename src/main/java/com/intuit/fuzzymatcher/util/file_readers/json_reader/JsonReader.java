@@ -1,10 +1,10 @@
-package utils.file_readers.json_reader;
+package com.intuit.fuzzymatcher.util.file_readers.json_reader;
 
 
+import com.intuit.fuzzymatcher.util.file_readers.FileData;
+import com.intuit.fuzzymatcher.util.file_readers.FileReadable;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import utils.file_readers.FileData;
-import utils.file_readers.FileReadable;
 
 import java.io.File;
 import java.io.IOException;

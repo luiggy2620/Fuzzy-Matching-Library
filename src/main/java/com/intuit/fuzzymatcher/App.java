@@ -1,3 +1,5 @@
+package com.intuit.fuzzymatcher;
+
 import com.intuit.fuzzymatcher.component.MatchService;
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
