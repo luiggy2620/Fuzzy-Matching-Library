@@ -151,6 +151,12 @@ public class PreProcessFunction<T> {
         return obj -> obj;
     }
 
+    /**
+     * This method will preprocess a number to generate numbers that are in a specific range.
+     *
+     * @param range is the range in which the numbers will be generated.
+     * @return a function that will preprocess the number.
+     */
     public static Function<Number, String[]> numberInRangePreprocessing(int range) {
         return (num) -> {
             String str = num.toString();
@@ -161,6 +167,11 @@ public class PreProcessFunction<T> {
         };
     }
 
+    /**
+     * This method will generate a function to preprocess in a range of 20 numbers.
+     *
+     * @return a function that will preprocess the number.
+     */
     public static Function<Number, String[]> numberInRangePreprocessing() {
         return numberInRangePreprocessing(20);
     }
