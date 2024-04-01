@@ -2,9 +2,11 @@ package models;
 
 import lombok.*;
 
+@Getter
+@Setter
 public class Category {
-    private @Getter @Setter String category;
-    private @Getter @Setter int frequency;
+    private String category;
+    private int frequency;
 
     public Category(String category, int frequency) {
         this.category = category;

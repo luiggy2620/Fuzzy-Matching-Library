@@ -1,0 +1,794 @@
+[
+    {
+        "id": 1,
+        "name": "John Wick",
+        "description": "John Wick is a 2014 American action thriller film directed by Chad Stahelski and written by Derek Kolstad. Keanu Reeves stars as John Wick, a legendary hitman who comes out of retirement to seek revenge against men. who killed his dog, a final gift from his recently deceased wife.",
+        "durationTime": 101,
+        "category": ["Action", "Crime", "Thriller"],
+        "languages": ["English", "Mandarin Chinese"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 2,
+        "name": "John Wick 2",
+        "description": "John Wick: Chapter 2 is a 2017 American neo-noir action thriller film directed by Chad Stahelski and written by Derek Kolstad. The film is a sequel to John Wick (2014) and the second installment of the John Wick franchise. In the film, retired hitman John Wick is forced to return to his old life to fulfill a blood pact with crime lord Santino D'Antonio (Scamarcio).",
+        "durationTime": 122,
+        "category": ["Action", "Crime", "Thriller"],
+        "languages": ["Hindi", "Spanish"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 3,
+        "name": "The Dark Knight",
+        "description": "The Dark Knight is a 2008 superhero film directed, produced, and co-written by Christopher Nolan. The film is the second installment of Nolan's The Dark Knight Trilogy and a sequel to 2005's Batman Begins. Christian Bale stars as Bruce Wayne / Batman, alongside Heath Ledger as the Joker.",
+        "durationTime": 152,
+        "category": ["Action", "Crime", "Drama"],
+        "languages": ["French", "Arab", "Italian"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 17
+        }
+    },
+    {
+        "id": 4,
+        "name": "Inception",
+        "description": "Inception is a 2010 science fiction action film written and directed by Christopher Nolan, who also produced the film with his wife, Emma Thomas. The film stars Leonardo DiCaprio as a professional thief who steals information by infiltrating the subconscious of his targets.",
+        "durationTime": 148,
+        "category": ["Action", "Adventure", "Sci-Fi"],
+        "languages": ["Bengali", "Portuguese", "Thai", "French", "Dutch"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 17
+        }
+    },
+    {
+        "id": 5,
+        "name": "Interstellar",
+        "description": "Interstellar is a 2014 epic science fiction film directed and produced by Christopher Nolan. It stars Matthew McConaughey, Anne Hathaway, Jessica Chastain, Bill Irwin, Ellen Burstyn, and Michael Caine. The film follows a group of astronauts who travel through a wormhole near Saturn in search of a new home for humanity.",
+        "durationTime": 169,
+        "category": ["Adventure", "Drama", "Sci-Fi"],
+        "languages": ["Russian", "Urdu", "Turkish", "English", "Spanish", "Bengali", "Japanese", "Vietnamese", "Portuguese"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 6,
+        "name": "The Matrix",
+        "description": "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis. It stars Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, and Joe Pantoliano. The film depicts a dystopian future in which humanity is unknowingly trapped inside a simulated reality, the Matrix, created by intelligent machines to distract humans while using their bodies as an energy source.",
+        "durationTime": 136,
+        "category": ["Action", "Sci-Fi"],
+        "languages": ["Italian", "Japanese", "English"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 7,
+        "name": "The Lord of the Rings: The Fellowship of the Ring",
+        "description": "The Lord of the Rings: The Fellowship of the Ring is a 2001 epic fantasy adventure film directed by Peter Jackson, based on the 1954 novel The Fellowship of the Ring, the first volume of J. R. R. Tolkien's The Lord of the Rings. The film is the first installment in The Lord of the Rings trilogy.",
+        "durationTime": 178,
+        "category": ["Adventure", "Drama", "Fantasy"],
+        "languages": ["Thai", "Turkish", "Vietnamese", "Mandarin Chinese"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 17
+        }
+    },
+    {
+        "id": 8,
+        "name": "Star Wars: Episode IV - A New Hope",
+        "description": "Star Wars: Episode IV - A New Hope is a 1977 American epic space opera film written and directed by George Lucas, produced by Lucasfilm and distributed by 20th Century Fox. It stars Mark Hamill, Harrison Ford, Carrie Fisher, Peter Cushing, Alec Guinness, David Prowse, James Earl Jones, Anthony Daniels, Kenny Baker and Peter Mayhew. It is the first installment of the original Star Wars trilogy, and was retroactively made the fourth episode in the nine-part 'Skywalker saga'.",
+        "durationTime": 121,
+        "category": ["Action", "Adventure", "Fantasy"],
+        "languages": ["Vietnamese", "Dutch", "Urdu", "English", "Spanish"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 12
+        }
+    },
+    {
+        "id": 9,
+        "name": "The Shawshank Redemption",
+        "description": "The Shawshank Redemption is a 1994 drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. It stars Tim Robbins as Andy Dufresne, a banker who is sentenced to life in Shawshank State Penitentiary for the murder of his wife and her lover, despite his claims of innocence.",
+        "durationTime": 142,
+        "category": ["Drama"],
+        "languages": ["English", "Mandarin Chinese", "Japanese"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 10,
+        "name": "Pulp Fiction",
+        "description": "Pulp Fiction is a 1994 crime film written and directed by Quentin Tarantino, who conceived it with Roger Avary. The film stars John Travolta, Uma Thurman, Samuel L. Jackson, Bruce Willis, Ving Rhames, and Harvey Keitel. It tells several stories of criminal Los Angeles.",
+        "durationTime": 154,
+        "category": ["Crime", "Drama"],
+        "languages": ["Spanish"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 11,
+        "name": "The Godfather",
+        "description": "The Godfather is a 1972 crime film directed by Francis Ford Coppola, who co-wrote the screenplay with Mario Puzo, based on Puzo's best-selling 1969 novel of the same name. It stars Marlon Brando, Al Pacino, James Caan, Richard S. Castellano, Robert Duvall, Sterling Hayden, John Marley, Richard Conte, and Diane Keaton.",
+        "durationTime": 175,
+        "category": ["Crime", "Drama"],
+        "languages": ["French", "Arab"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 12,
+        "name": "Forrest Gump",
+        "description": "Forrest Gump is a 1994 comedy-drama film directed by Robert Zemeckis and written by Eric Roth. It is based on the 1986 novel of the same name by Winston Groom and stars Tom Hanks, Robin Wright, Gary Sinise, and Sally Field.",
+        "durationTime": 142,
+        "category": ["Comedy", "Drama", "Romance"],
+        "languages": ["Bengali", "Portuguese"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 13,
+        "name": "Fight Club",
+        "description": "Fight Club is a 1999 film directed by David Fincher and starring Brad Pitt, Edward Norton, and Helena Bonham Carter. It is based on the 1996 novel of the same name by Chuck Palahniuk. The film follows the unnamed narrator, a discontented white-collar worker, who forms a 'fight club' with soap maker Tyler Durden.",
+        "durationTime": 139,
+        "category": ["Drama"],
+        "languages": ["Russian", "Urdu", "Mandarin Chinese", "Thai", "Italian"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 14,
+        "name": "The Silence of the Lambs",
+        "description": "The Silence of the Lambs is a 1991 psychological horror film directed by Jonathan Demme and starring Jodie Foster, Anthony Hopkins, Scott Glenn, and Ted Levine. It is based on Thomas Harris' 1988 novel of the same name, his second to feature Hannibal Lecter, a brilliant psychiatrist and cannibalistic serial killer.",
+        "durationTime": 118,
+        "category": ["Crime", "Drama", "Thriller"],
+        "languages": ["Italian", "Japanese", "Hindi"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 15,
+        "name": "The Green Mile",
+        "description": "The Green Mile is a 1999 American fantasy drama film written and directed by Frank Darabont and based on Stephen King's 1996 novel of the same name. It stars Tom Hanks as a death row corrections officer during the Great Depression who witnesses supernatural events that occur after an enigmatic inmate is brought to his facility.",
+        "durationTime": 189,
+        "category": ["Crime", "Drama", "Fantasy"],
+        "languages": ["Thai"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 16,
+        "name": "Gladiator",
+        "description": "Gladiator is a 2000 epic historical drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Ralf Möller, Oliver Reed (in his final role), Djimon Hounsou, Derek Jacobi, John Shrapnel, and Richard Harris.",
+        "durationTime": 155,
+        "category": ["Action", "Drama"],
+        "languages": ["Vietnamese", "Dutch", "Japanese", "Bengali", "Hindi"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 17,
+        "name": "The Godfather: Part II",
+        "description": "The Godfather: Part II is a 1974 American crime film produced and directed by Francis Ford Coppola from a screenplay co-written with Mario Puzo, starring Al Pacino, Robert Duvall, Diane Keaton, Robert De Niro, Talia Shire, Morgana King, John Cazale, Mariana Hill, and Lee Strasberg.",
+        "durationTime": 202,
+        "category": ["Crime", "Drama"],
+        "languages": ["Russian", "Urdu", "Arab", "English", "Spanish", "Dutch"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 18,
+        "name": "The Dark Knight Rises",
+        "description": "The Dark Knight Rises is a 2012 superhero film directed by Christopher Nolan, who co-wrote the screenplay with his brother Jonathan Nolan, and the story with David S. Goyer. Based on the DC Comics character Batman, it is the final installment in Nolan's The Dark Knight Trilogy, and the sequel to The Dark Knight (2008).",
+        "durationTime": 164,
+        "category": ["Action", "Thriller"],
+        "languages": ["Thai", "Turkish", "French", "Italian", "Russian", "Spanish"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 19,
+        "name": "The Departed",
+        "description": "The Departed is a 2006 crime thriller film directed by Martin Scorsese and written by William Monahan. It is a remake of the 2002 Hong Kong film Infernal Affairs. The film stars Leonardo DiCaprio, Matt Damon, Jack Nicholson, and Mark Wahlberg, with Martin Sheen, Ray Winstone, Vera Farmiga, Anthony Anderson, and Alec Baldwin in supporting roles.",
+        "durationTime": 151,
+        "category": ["Crime", "Thriller"],
+        "languages": ["French", "Arab", "Mandarin Chinese", "English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 20,
+        "name": "Goodfellas",
+        "description": "Goodfellas (stylized GoodFellas) is a 1990 American crime film directed by Martin Scorsese, produced by Irwin Winkler and distributed by Warner Bros. It is an adaptation of the 1985 non-fiction book Wiseguy by Nicholas Pileggi, who co-wrote the screenplay with Scorsese. The film stars Robert De Niro, Ray Liotta, Joe Pesci, Lorraine Bracco, and Paul Sorvino.",
+        "durationTime": 146,
+        "category": ["Crime", "Drama"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 21,
+        "name": "The Bourne Identity",
+        "description": "The Bourne Identity is a 2002 action thriller film directed by Doug Liman and based on Robert Ludlum's novel of the same name. It stars Matt Damon as Jason Bourne, a man suffering from amnesia who tries to uncover his true identity amidst a conspiracy.",
+        "durationTime": 119,
+        "category": ["Action", "Mystery", "Thriller"],
+        "languages": ["English", "French", "German"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 22,
+        "name": "Mission: Impossible",
+        "description": "Mission: Impossible is a 1996 action spy film directed by Brian De Palma and starring Tom Cruise as Ethan Hunt, an agent of the Impossible Missions Force (IMF). The film follows Hunt as he attempts to uncover a mole within the IMF who framed him for the murders of his team.",
+        "durationTime": 110,
+        "category": ["Action", "Adventure", "Thriller"],
+        "languages": ["English", "German", "Spanish"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 23,
+        "name": "Ocean's Eleven",
+        "description": "Ocean's Eleven is a 2001 heist comedy film directed by Steven Soderbergh and a remake of the 1960 Rat Pack film of the same name. The film stars an ensemble cast including George Clooney, Brad Pitt, Matt Damon, Julia Roberts, and Andy García, as they plan and execute a sophisticated heist of three Las Vegas casinos.",
+        "durationTime": 116,
+        "category": ["Comedy", "Crime", "Thriller"],
+        "languages": ["English", "Italian", "French"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 24,
+        "name": "Heat",
+        "description": "Heat is a 1995 crime thriller film directed by Michael Mann and starring Al Pacino, Robert De Niro, and Val Kilmer. The film follows the intersecting lives of an ex-convict planning a major heist and the detective determined to bring him down.",
+        "durationTime": 170,
+        "category": ["Crime", "Drama", "Thriller"],
+        "languages": ["English", "Spanish", "Italian"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 25,
+        "name": "Die Hard",
+        "description": "Die Hard is a 1988 action film directed by John McTiernan and starring Bruce Willis as John McClane, an NYPD officer who finds himself trapped in a Los Angeles skyscraper during a Christmas party when it is seized by a group of terrorists.",
+        "durationTime": 132,
+        "category": ["Action", "Thriller"],
+        "languages": ["English", "German", "Russian"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 26,
+        "name": "Casino Royale",
+        "description": "Casino Royale is a 2006 spy film directed by Martin Campbell and the 21st film in the James Bond series. It stars Daniel Craig as James Bond, who is tasked with defeating a weapons dealer in a high-stakes poker game at Casino Royale.",
+        "durationTime": 144,
+        "category": ["Action", "Adventure", "Thriller"],
+        "languages": ["English", "French", "Spanish"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 27,
+        "name": "The Italian Job",
+        "description": "The Italian Job is a 2003 heist film directed by F. Gary Gray and a remake of the 1969 British film of the same name. The film stars Mark Wahlberg, Charlize Theron, Edward Norton, Jason Statham, Seth Green, and Donald Sutherland, as they plan a gold heist in Venice.",
+        "durationTime": 111,
+        "category": ["Action", "Crime", "Thriller"],
+        "languages": ["English", "Italian", "Spanish"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 28,
+        "name": "The Avengers",
+        "description": "The Avengers is a 2012 superhero film directed by Joss Whedon and based on the Marvel Comics superhero team of the same name. The film features an ensemble cast including Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner, and Tom Hiddleston.",
+        "durationTime": 143,
+        "category": ["Action", "Adventure", "Sci-Fi"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 29,
+        "name": "Skyfall",
+        "description": "Skyfall is a 2012 spy film directed by Sam Mendes and the 23rd James Bond film. It stars Daniel Craig as James Bond, who investigates an attack on MI6 that leads him to a former agent seeking revenge.",
+        "durationTime": 143,
+        "category": ["Action", "Adventure", "Thriller"],
+        "languages": ["English", "French", "Spanish"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 30,
+        "name": "The Martian",
+        "description": "The Martian is a 2015 science fiction film directed by Ridley Scott and starring Matt Damon. It is based on Andy Weir's 2011 novel of the same name. The film follows an astronaut who is mistakenly presumed dead and left behind on Mars, and his struggle to survive and signal to Earth that he is alive.",
+        "durationTime": 144,
+        "category": ["Adventure", "Drama", "Sci-Fi"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 31,
+        "name": "The Shawshank Redemption",
+        "description": "The Shawshank Redemption is a 1994 drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. It stars Tim Robbins as Andy Dufresne, a banker who is sentenced to life in Shawshank State Penitentiary for the murder of his wife and her lover, despite his claims of innocence.",
+        "durationTime": 142,
+        "category": ["Drama"],
+        "languages": ["English", "Mandarin Chinese", "Japanese"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 32,
+        "name": "Pulp Fiction",
+        "description": "Pulp Fiction is a 1994 crime film written and directed by Quentin Tarantino, who conceived it with Roger Avary. The film stars John Travolta, Uma Thurman, Samuel L. Jackson, Bruce Willis, Ving Rhames, and Harvey Keitel. It tells several stories of criminal Los Angeles.",
+        "durationTime": 154,
+        "category": ["Crime", "Drama"],
+        "languages": ["Spanish"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 33,
+        "name": "The Godfather",
+        "description": "The Godfather is a 1972 crime film directed by Francis Ford Coppola, who co-wrote the screenplay with Mario Puzo, based on Puzo's best-selling 1969 novel of the same name. It stars Marlon Brando, Al Pacino, James Caan, Richard S. Castellano, Robert Duvall, Sterling Hayden, John Marley, Richard Conte, and Diane Keaton.",
+        "durationTime": 175,
+        "category": ["Crime", "Drama"],
+        "languages": ["French", "Arab"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 34,
+        "name": "Forrest Gump",
+        "description": "Forrest Gump is a 1994 comedy-drama film directed by Robert Zemeckis and written by Eric Roth. It is based on the 1986 novel of the same name by Winston Groom and stars Tom Hanks, Robin Wright, Gary Sinise, and Sally Field.",
+        "durationTime": 142,
+        "category": ["Comedy", "Drama", "Romance"],
+        "languages": ["Bengali", "Portuguese"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 35,
+        "name": "Fight Club",
+        "description": "Fight Club is a 1999 film directed by David Fincher and starring Brad Pitt, Edward Norton, and Helena Bonham Carter. It is based on the 1996 novel of the same name by Chuck Palahniuk. The film follows the unnamed narrator, a discontented white-collar worker, who forms a 'fight club' with soap maker Tyler Durden.",
+        "durationTime": 139,
+        "category": ["Drama"],
+        "languages": ["Russian", "Urdu", "Mandarin Chinese", "Thai", "Italian"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 36,
+        "name": "The Silence of the Lambs",
+        "description": "The Silence of the Lambs is a 1991 psychological horror film directed by Jonathan Demme and starring Jodie Foster, Anthony Hopkins, Scott Glenn, and Ted Levine. It is based on Thomas Harris' 1988 novel of the same name, his second to feature Hannibal Lecter, a brilliant psychiatrist and cannibalistic serial killer.",
+        "durationTime": 118,
+        "category": ["Crime", "Drama", "Thriller"],
+        "languages": ["Italian", "Japanese", "Hindi"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 37,
+        "name": "The Green Mile",
+        "description": "The Green Mile is a 1999 American fantasy drama film written and directed by Frank Darabont and based on Stephen King's 1996 novel of the same name. It stars Tom Hanks as a death row corrections officer during the Great Depression who witnesses supernatural events that occur after an enigmatic inmate is brought to his facility.",
+        "durationTime": 189,
+        "category": ["Crime", "Drama", "Fantasy"],
+        "languages": ["Thai"],
+        "ageClassification": {
+            "minAge": 16,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 38,
+        "name": "Gladiator",
+        "description": "Gladiator is a 2000 epic historical drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Ralf Möller, Oliver Reed (in his final role), Djimon Hounsou, Derek Jacobi, John Shrapnel, and Richard Harris.",
+        "durationTime": 155,
+        "category": ["Action", "Drama"],
+        "languages": ["Vietnamese", "Dutch", "Japanese", "Bengali", "Hindi"],
+        "ageClassification": {
+            "minAge": 13,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 39,
+        "name": "The Godfather: Part II",
+        "description": "The Godfather: Part II is a 1974 American crime film produced and directed by Francis Ford Coppola from a screenplay co-written with Mario Puzo, starring Al Pacino, Robert Duvall, Diane Keaton, Robert De Niro, Talia Shire, Morgana King, John Cazale, Mariana Hill, and Lee Strasberg.",
+        "durationTime": 202,
+        "category": ["Crime", "Drama"],
+        "languages": ["Russian", "Urdu", "Arab", "English", "Spanish", "Dutch"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 40,
+        "name": "Toy Story",
+        "description": "Toy Story is a 1995 American computer-animated comedy film produced by Pixar Animation Studios and released by Walt Disney Pictures. The first installment in the Toy Story series, it was the first entirely computer-animated feature film, as well as the first feature film from Pixar.",
+        "durationTime": 81,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 41,
+        "name": "Finding Nemo",
+        "description": "Finding Nemo is a 2003 computer-animated adventure film produced by Pixar Animation Studios and released by Walt Disney Pictures. Directed and co-written by Andrew Stanton, it tells the story of an overprotective clownfish named Marlin who, along with a regal tang named Dory, searches for his abducted son Nemo all the way to Sydney Harbour.",
+        "durationTime": 100,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 42,
+        "name": "Moana",
+        "description": "Moana is a 2016 American computer-animated musical adventure film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film tells the story of Moana, the strong-willed daughter of a chief of a Polynesian village, who is chosen by the ocean itself to reunite a mystical relic with a goddess.",
+        "durationTime": 107,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 43,
+        "name": "The Lion King",
+        "description": "The Lion King is a 1994 American animated musical drama film produced by Walt Disney Feature Animation and released by Walt Disney Pictures. It is the 32nd Disney animated feature film and the fifth animated film produced during a period known as the Disney Renaissance.",
+        "durationTime": 89,
+        "category": ["Animation", "Adventure", "Drama"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 44,
+        "name": "Harry Potter and the Sorcerer's Stone",
+        "description": "Harry Potter and the Sorcerer's Stone (released in some territories as Harry Potter and the Philosopher's Stone) is a 2001 fantasy film directed by Chris Columbus and distributed by Warner Bros. Pictures, based on J. K. Rowling's 1997 novel of the same name.",
+        "durationTime": 152,
+        "category": ["Adventure", "Family", "Fantasy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 10,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 45,
+        "name": "Moana",
+        "description": "Moana is a 2016 American computer-animated musical adventure film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film tells the story of Moana, the strong-willed daughter of a chief of a Polynesian village, who is chosen by the ocean itself to reunite a mystical relic with a goddess.",
+        "durationTime": 107,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 46,
+        "name": "Frozen",
+        "description": "Frozen is a 2013 American computer-animated musical fantasy film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film tells the story of a fearless princess who sets off on a journey alongside a rugged iceman, his loyal reindeer, and a naive snowman to find her estranged sister, whose icy powers have trapped their kingdom in eternal winter.",
+        "durationTime": 102,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 47,
+        "name": "How to Train Your Dragon",
+        "description": "How to Train Your Dragon is a 2010 computer-animated action fantasy film loosely based on the 2003 book of the same name by British author Cressida Cowell, produced by DreamWorks Animation and distributed by Paramount Pictures.",
+        "durationTime": 98,
+        "category": ["Animation", "Action", "Adventure"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 48,
+        "name": "The Incredibles",
+        "description": "The Incredibles is a 2004 American computer-animated superhero film written and directed by Brad Bird, produced by Pixar Animation Studios, and released by Walt Disney Pictures. The film follows a family of superheroes who are forced to hide their powers and live a quiet suburban life.",
+        "durationTime": 115,
+        "category": ["Animation", "Action", "Adventure"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 49,
+        "name": "Shrek",
+        "description": "Shrek is a 2001 American computer-animated comedy film loosely based on the 1990 fairy tale picture book of the same name by William Steig. Directed by Andrew Adamson and Vicky Jenson in their directorial debuts, it stars Mike Myers, Eddie Murphy, Cameron Diaz, and John Lithgow as the voices of the lead characters.",
+        "durationTime": 90,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 50,
+        "name": "Ratatouille",
+        "description": "Ratatouille is a 2007 American computer-animated comedy film produced by Pixar Animation Studios and released by Walt Disney Pictures. The film tells the story of Remy, a young rat living in Paris who dreams of becoming a chef.",
+        "durationTime": 111,
+        "category": ["Animation", "Comedy", "Family"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 51,
+        "name": "Kung Fu Panda",
+        "description": "Kung Fu Panda is a 2008 American computer-animated action comedy film produced by DreamWorks Animation and distributed by Paramount Pictures. The film is set in ancient China and follows a clumsy, overweight panda named Po who aspires to be a kung fu master.",
+        "durationTime": 92,
+        "category": ["Animation", "Action", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 52,
+        "name": "Big Hero 6",
+        "description": "Big Hero 6 is a 2014 American computer-animated superhero film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film is inspired by the Marvel Comics superhero team of the same name and follows a young robotics prodigy named Hiro Hamada who forms a superhero team to combat a masked villain.",
+        "durationTime": 102,
+        "category": ["Animation", "Action", "Adventure"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 53,
+        "name": "Despicable Me",
+        "description": "Despicable Me is a 2010 American computer-animated comedy film produced by Illumination Entertainment and distributed by Universal Pictures. The film follows Gru, a supervillain who adopts three orphan girls as part of a plan to steal the moon.",
+        "durationTime": 95,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 54,
+        "name": "Monsters, Inc.",
+        "description": "Monsters, Inc. is a 2001 American computer-animated comedy film produced by Pixar Animation Studios and released by Walt Disney Pictures. The film follows two monsters who work for the energy-producing factory Monsters, Inc. but discover that a human child has entered their world.",
+        "durationTime": 92,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 55,
+        "name": "Wreck-It Ralph",
+        "description": "Wreck-It Ralph is a 2012 American computer-animated comedy film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film tells the story of an arcade game villain who rebels against his role and dreams of becoming a hero.",
+        "durationTime": 101,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 56,
+        "name": "The Lego Movie",
+        "description": "The Lego Movie is a 2014 computer-animated adventure comedy film directed and written by Phil Lord and Christopher Miller from a story by Lord, Miller, and Dan and Kevin Hageman. Based on the Lego line of construction toys, the film stars the voices of Chris Pratt, Will Ferrell, Elizabeth Banks, Will Arnett, Nick Offerman, Alison Brie, Charlie Day, Liam Neeson, and Morgan Freeman.",
+        "durationTime": 101,
+        "category": ["Animation", "Action", "Adventure"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 57,
+        "name": "The Croods",
+        "description": "The Croods is a 2013 American computer-animated adventure comedy film produced by DreamWorks Animation and distributed by 20th Century Fox. The film features the voices of Nicolas Cage, Emma Stone, Ryan Reynolds, Catherine Keener, Clark Duke, and Cloris Leachman.",
+        "durationTime": 98,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 58,
+        "name": "Tangled",
+        "description": "Tangled is a 2010 American computer-animated musical adventure film produced by Walt Disney Animation Studios and released by Walt Disney Pictures. The film tells the story of a lost, young princess with magical long blonde hair who yearns to leave her secluded tower. Against her mother's wishes, she accepts the aid of a handsome intruder to take her out into the world which she has never seen.",
+        "durationTime": 100,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 59,
+        "name": "Brave",
+        "description": "Brave is a 2012 American computer-animated fantasy film produced by Pixar Animation Studios and released by Walt Disney Pictures. Set in the Scottish Highlands, the film tells the story of a young princess named Merida who defies an age-old custom, causing chaos in her kingdom.",
+        "durationTime": 93,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 60,
+        "name": "The Secret Life of Pets",
+        "description": "The Secret Life of Pets is a 2016 American computer-animated comedy film produced by Illumination Entertainment. The film features the voices of Louis C.K., Eric Stonestreet, Kevin Hart, Steve Coogan, Ellie Kemper, Bobby Moynihan, Lake Bell, Dana Carvey, Hannibal Buress, Jenny Slate, and Albert Brooks.",
+        "durationTime": 87,
+        "category": ["Animation", "Adventure", "Comedy"],
+        "languages": ["English", "Spanish", "French"],
+        "ageClassification": {
+            "minAge": 7,
+            "maxAge": 15
+        }
+    },
+    {
+        "id": 61,
+        "name": "Scarface",
+        "description": "Scarface is a 1983 American crime film directed by Brian De Palma and written by Oliver Stone. It stars Al Pacino as Tony Montana, a Cuban immigrant who becomes a wealthy drug lord in Miami.",
+        "durationTime": 170,
+        "category": ["Crime", "Drama"],
+        "languages": ["English", "Spanish"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 62,
+        "name": "American History X",
+        "description": "American History X is a 1998 American crime drama film directed by Tony Kaye and written by David McKenna. It stars Edward Norton and Edward Furlong, and follows a young neo-Nazi who is released from prison and tries to prevent his younger brother from going down the same path.",
+        "durationTime": 119,
+        "category": ["Crime", "Drama"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 63,
+        "name": "Reservoir Dogs",
+        "description": "Reservoir Dogs is a 1992 American crime film written and directed by Quentin Tarantino in his feature-length debut. It stars Harvey Keitel, Tim Roth, Chris Penn, Steve Buscemi, Lawrence Tierney, Michael Madsen, Tarantino, and Edward Bunker, as they rob a jewelry store and suffer the consequences.",
+        "durationTime": 99,
+        "category": ["Crime", "Drama"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 64,
+        "name": "Trainspotting",
+        "description": "Trainspotting is a 1996 British black comedy-drama film directed by Danny Boyle and starring Ewan McGregor, Ewen Bremner, Jonny Lee Miller, Kevin McKidd, Robert Carlyle, and Kelly Macdonald. It follows a group of heroin addicts in Edinburgh and their passage through life.",
+        "durationTime": 93,
+        "category": ["Drama"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 65,
+        "name": "Se7en",
+        "description": "Se7en is a 1995 American neo-noir psychological crime thriller film directed by David Fincher and written by Andrew Kevin Walker. It stars Brad Pitt, Morgan Freeman, Gwyneth Paltrow, John C. McGinley, R. Lee Ermey, and Kevin Spacey. The film follows two detectives as they investigate a series of murders based on the seven deadly sins.",
+        "durationTime": 127,
+        "category": ["Crime", "Drama", "Mystery"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    },
+    {
+        "id": 66,
+        "name": "A Clockwork Orange",
+        "description": "A Clockwork Orange is a 1971 dystopian crime film adapted, produced, and directed by Stanley Kubrick, based on Anthony Burgess's 1962 novel of the same name. It stars Malcolm McDowell as Alex DeLarge, a young delinquent who undergoes aversion therapy for his violent tendencies.",
+        "durationTime": 136,
+        "category": ["Crime", "Drama", "Sci-Fi"],
+        "languages": ["English"],
+        "ageClassification": {
+            "minAge": 18,
+            "maxAge": 25
+        }
+    }
+]

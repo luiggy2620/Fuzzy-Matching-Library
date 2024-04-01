@@ -4,13 +4,15 @@ import lombok.*;
 
 import java.util.ArrayList;
 
+@Getter
+@Setter
 public class User {
-    private @Getter @Setter int id;
-    private @Getter @Setter String name;
-    private @Getter @Setter String birthdate;
-    private @Getter @Setter ArrayList<Category> categoryFrequencyList;
-    private @Getter @Setter ArrayList<String> languages;
-    private @Getter @Setter int rankOfTime;
+    private int id;
+    private String name;
+    private String birthdate;
+    private ArrayList<Category> categoryFrequencyList;
+    private ArrayList<String> languages;
+    private int rankOfTime;
 
     public User(int id, String name, String birthdate, ArrayList<Category> categoryFrequencyList, ArrayList<String> languages, int rankOfTime) {
         this.id = id;
