@@ -3,8 +3,7 @@ package com.intuit.fuzzymatcher.domain;
 
 import java.util.function.Function;
 
-import static com.intuit.fuzzymatcher.domain.MatchType.EQUALITY;
-import static com.intuit.fuzzymatcher.domain.MatchType.NEAREST_NEIGHBORS;
+import static com.intuit.fuzzymatcher.domain.MatchType.*;
 import static com.intuit.fuzzymatcher.function.PreProcessFunction.*;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.*;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.categoryTokenizer;
@@ -23,14 +22,16 @@ public enum ElementType {
     NUMBER,
     DATE,
     AGE,
-    NUMBER_IN_RANGE,
-    ARRAY_OF_STRINGS,
-    CATEGORY_FREQUENCY;
+    NUMBER_IN_RANGE, // implemented by our group
+    ARRAY_OF_STRINGS, // implemented by our group
+    CATEGORY_FREQUENCY, // implemented by our group
+    TEXT_JARO_WINKLER; // implemented by our group
 
     protected Function getPreProcessFunction() {
         switch (this) {
             case NAME:
                 return namePreprocessing();
+            case TEXT_JARO_WINKLER:
             case TEXT:
                 return removeSpecialChars();
             case ADDRESS:
@@ -56,6 +57,7 @@ public enum ElementType {
         switch (this) {
             case NAME:
                 return wordSoundexEncodeTokenizer();
+            case TEXT_JARO_WINKLER:
             case TEXT:
                 return wordTokenizer();
             case ADDRESS:
@@ -76,6 +78,8 @@ public enum ElementType {
 
     protected MatchType getMatchType() {
         switch (this) {
+            case TEXT_JARO_WINKLER:
+                return JARO_WINKLER;
             case NUMBER:
             case DATE:
             case AGE:
