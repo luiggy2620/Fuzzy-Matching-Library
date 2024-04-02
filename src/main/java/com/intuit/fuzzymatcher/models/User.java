@@ -12,10 +12,10 @@ public class User {
     private String name;
     private Date birthdate;
     private ArrayList<Category> categoryFrequencyList;
-    private ArrayList<String> languages;
+    private String[] languages;
     private int rankOfTime;
 
-    public User(int id, String name, Date birthdate, ArrayList<Category> categoryFrequencyList, ArrayList<String> languages, int rankOfTime) {
+    public User(int id, String name, Date birthdate, ArrayList<Category> categoryFrequencyList, String[] languages, int rankOfTime) {
         this.id = id;
         this.name = name;
         this.birthdate = birthdate;

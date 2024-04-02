@@ -9,11 +9,6 @@ import com.intuit.fuzzymatcher.util.parsers.DateParser;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import com.intuit.fuzzymatcher.domain.Document;
-import com.intuit.fuzzymatcher.domain.Element;
-import static com.intuit.fuzzymatcher.domain.ElementType.*;
-
-
 import com.intuit.fuzzymatcher.models.Category;
 import com.intuit.fuzzymatcher.models.User;
 
@@ -37,7 +32,7 @@ public class UserLoader {
             JSONArray categoriesJson = userJson.getJSONArray("categoryFrequencyList");
             ArrayList<Category> categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
             JSONArray languagesJson = userJson.getJSONArray("languages");
-            ArrayList<String> languages = jsonArrayToList(languagesJson);
+            String[] languages = jsonArrayToArray(languagesJson);
             int rankOfTime = userJson.getInt("rankOfTime");
 
             User user = new User(id, name, birthdate, categoryFrequencyList, languages, rankOfTime);
@@ -45,12 +40,12 @@ public class UserLoader {
         }
     }
 
-    private ArrayList<String> jsonArrayToList(JSONArray jsonArray) {
-        ArrayList<String> list = new ArrayList<>();
+    private String[] jsonArrayToArray(JSONArray jsonArray) {
+        String[] array = new String[jsonArray.length()];
         for (int i = 0; i < jsonArray.length(); i++) {
-            list.add(jsonArray.getString(i));
+            array[i] = jsonArray.getString(i);
         }
-        return list;
+        return array;
     }
 
     private ArrayList<Category> jsonArrayToCategoryList(JSONArray jsonArray) {
