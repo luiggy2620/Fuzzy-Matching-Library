@@ -62,18 +62,18 @@ public class TokenizerFunction {
         return Utils.getNGrams(elementValueStr, size).map(str -> new Token<String>(str, element));
 
     }
-
+    
     public static Function<Element<String>, Stream<Token<String>>> chainTokenizers(Function<Element<String>, Stream<Token<String>>>... tokenizers) {
         return element -> Arrays.stream(tokenizers).flatMap(fun -> fun.apply(element));
     }
 
     /**
-     * This method will generate the tokens from the list of numbers that are in a specific range,
-     * where each token is a number and its element is the list of ranges.
+     * Generates tokens from an element containing an array of preprocessed strings.
      *
-     * @return a tokenization function to transform the range list of numbers into tokens.
+     * @return A function that takes an element containing an array of preprocessed strings and returns a stream of tokens.
+     * Each token contains a string and a reference to the original element from which the token was generated.
      */
-    public static Function<Element<String[]>, Stream<Token<String>>> numberInRangeTokenizer() {
+    public static Function<Element<String[]>, Stream<Token<String>>> generateTokens() {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
                 .map(token -> new Token<String>(token, element));
     }
