@@ -2,7 +2,6 @@ package com.intuit.fuzzymatcher.domain;
 
 
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import static com.intuit.fuzzymatcher.domain.MatchType.EQUALITY;
 import static com.intuit.fuzzymatcher.domain.MatchType.NEAREST_NEIGHBORS;
@@ -23,6 +22,7 @@ public enum ElementType {
     NUMBER,
     DATE,
     AGE,
+    NUMBER_IN_RANGE,
     ARRAY_OF_STRINGS;
 
     protected Function getPreProcessFunction() {
@@ -42,6 +42,8 @@ public enum ElementType {
                 return numberPreprocessing();
             case ARRAY_OF_STRINGS:
                 return arrayPreprocessing();
+            case NUMBER_IN_RANGE:
+                return numberInRangePreprocessing();
             default:
                 return none();
         }
@@ -60,7 +62,8 @@ public enum ElementType {
             case PHONE:
                 return decaGramTokenizer();
             case ARRAY_OF_STRINGS:
-                return arrayTokenizer();
+            case NUMBER_IN_RANGE:
+                return generateTokens();
             default:
                 return valueTokenizer();
         }

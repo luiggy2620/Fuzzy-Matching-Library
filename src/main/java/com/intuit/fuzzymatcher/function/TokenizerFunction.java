@@ -67,13 +67,14 @@ public class TokenizerFunction {
         return element -> Arrays.stream(tokenizers).flatMap(fun -> fun.apply(element));
     }
 
-    public static Function<Element<String[]>, Stream<Token<String>>> arrayTokenizer() {
-        return element -> {
-            return Arrays.stream(element.getPreProcessedValue()).map(s -> {
-                Token token = new Token<>(s, element);
-                System.out.println(token);
-                return token;
-            });
-        };
+    /**
+     * Generates tokens from an element containing an array of preprocessed strings.
+     *
+     * @return A function that takes an element containing an array of preprocessed strings and returns a stream of tokens.
+     * Each token contains a string and a reference to the original element from which the token was generated.
+     */
+    public static Function<Element<String[]>, Stream<Token<String>>> generateTokens() {
+        return (element) -> Arrays.stream(element.getPreProcessedValue())
+                .map(token -> new Token<String>(token, element));
     }
 }
