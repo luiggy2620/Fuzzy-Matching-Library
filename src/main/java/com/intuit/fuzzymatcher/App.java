@@ -12,10 +12,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static com.intuit.fuzzymatcher.domain.ElementType.ADDRESS;
-import static com.intuit.fuzzymatcher.domain.ElementType.NAME;
+import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
 public class App {
+
+    static int id = 0;
     public static void main(String[] args) {
 
         UserLoader userLoader = new UserLoader();
@@ -49,5 +50,27 @@ public class App {
 //                System.out.println("Data: " + match.getData() + " Matched With: " + match.getMatchedWith() + " Score: " + match.getScore().getResult());
 //            });
 //        });
+
+        String[][] input = {
+                {"English", "Spanish", "Japanese"},
+                {"Hindi", "French", "Italian"},
+                {"Spanish", "Japanese"}
+        };
+
+        List<Document> documentList = Arrays.asList(input).stream().map(contact -> {
+            id++;
+            return new Document.Builder(id + "")
+                    .addElement(new Element.Builder<String[]>().setValue(contact).setType(ARRAY_OF_STRINGS).createElement())
+                    .createDocument();
+        }).collect(Collectors.toList());
+
+        MatchService matchService = new MatchService();
+        Map<String, List<Match<Document>>> result = matchService.applyMatchByDocId(documentList);
+
+        result.entrySet().forEach(entry -> {
+            entry.getValue().forEach(match -> {
+                System.out.println("Data: " + match.getData().getKey() + " Matched With: " + match.getMatchedWith().getKey() + " Score: " + match.getScore().getResult());
+            });
+        });
     }
 }
