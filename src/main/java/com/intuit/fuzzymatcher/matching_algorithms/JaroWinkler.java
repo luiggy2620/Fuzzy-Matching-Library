@@ -1,10 +1,10 @@
-package com.intuit.fuzzymatcher.algorithms.jaroWinkler;
+package com.intuit.fuzzymatcher.matching_algorithms;
 
 /**
  * The JaroWinkler class provides methods to calculate the similarity between two strings using the Jaro-Winkler algorithm.
  * using the Jaro-Winkler algorithm.
  */
-public class JaroWinkler {
+public class JaroWinkler implements Matcherable<String, String> {
 
     /**
      * Calculates the similarity between two text strings using the Jaro-Winkler algorithm.
@@ -15,8 +15,8 @@ public class JaroWinkler {
      * A score of 1 indicates perfect similarity, while a score of 0 indicates that the strings are completely different.
      * indicates that the strings are completely different.
      */
-    public static double similarity(String wordOne, String wordTwo) {
-
+    @Override
+    public double compare(String wordOne, String wordTwo) {
         if (wordOne == null || wordTwo == null || wordOne.isEmpty() || wordTwo.isEmpty()) {
             return 0;
         }
@@ -78,26 +78,4 @@ public class JaroWinkler {
         return winkler;
     }
 
-    public static void main(String[] args) {
-
-        String s1 = "Hola";
-        String s2 = "Hol";
-        double score1 = similarity(s1, s2);
-        System.out.println("Score para 'Hola' y 'Hol': " + score1); //0.9416666666666667
-
-        String s3 = "Hola";
-        String s4 = "fsjdk";
-        double score2 = similarity(s3, s4);
-        System.out.println("Score para 'Hola' y 'fsjdk': " + score2); //0.0
-
-        String s5 = "Hola";
-        String s6 = "Hola";
-        double score3 = similarity(s5, s6);
-        System.out.println("Score para 'Hola' y 'Hola': " + score3);//1.0
-
-        String s7 = null;
-        String s8 = null;
-        double score4 = similarity(s7, s8);
-        System.out.println("Score para '' y '': " + score4);//0.0
-    }
 }
