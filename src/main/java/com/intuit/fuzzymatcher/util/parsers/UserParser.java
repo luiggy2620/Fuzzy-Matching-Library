@@ -2,6 +2,7 @@ package com.intuit.fuzzymatcher.util.parsers;
 
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.models.User;
 
 import java.util.ArrayList;
@@ -17,6 +18,10 @@ public class UserParser {
                 .addElement(new Element.Builder<Date>().setValue(user.getBirthdate())
                         .setType(DATE)
                         .setWeight(2)
+                        .createElement())
+                .addElement(new Element.Builder<CategoryFrequency[]>().setValue(user.getCategoryFrequencyList())
+                        .setType(CATEGORY_FREQUENCY)
+                        .setWeight(4)
                         .createElement())
                 .addElement(new Element.Builder<String[]>().setValue(user.getLanguages())
                         .setType(ARRAY_OF_STRINGS)

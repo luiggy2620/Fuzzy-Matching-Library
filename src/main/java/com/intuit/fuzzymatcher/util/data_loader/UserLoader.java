@@ -9,7 +9,7 @@ import com.intuit.fuzzymatcher.util.parsers.DateParser;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import com.intuit.fuzzymatcher.models.Category;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.models.User;
 
 public class UserLoader {
@@ -31,7 +31,7 @@ public class UserLoader {
             String name = userJson.getString("name");
             Date birthdate = dateParser.textToDate(userJson.getString("birthdate"));
             JSONArray categoriesJson = userJson.getJSONArray("categoryFrequencyList");
-            Category[] categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
+            CategoryFrequency[] categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
             JSONArray languagesJson = userJson.getJSONArray("languages");
             String[] languages = jsonArrayToArray(languagesJson);
             int rankOfTime = userJson.getInt("rankOfTime");
@@ -49,13 +49,13 @@ public class UserLoader {
         return array;
     }
 
-    private Category[] jsonArrayToCategoryList(JSONArray jsonArray) {
-        Category[] list = new Category[jsonArray.length()];
+    private CategoryFrequency[] jsonArrayToCategoryList(JSONArray jsonArray) {
+        CategoryFrequency[] list = new CategoryFrequency[jsonArray.length()];
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject categoryJson = jsonArray.getJSONObject(i);
             String category = categoryJson.getString("category");
             int frequency = categoryJson.getInt("frequency");
-            list[i] = new Category(category, frequency);
+            list[i] = new CategoryFrequency(category, frequency);
         }
         return list;
     }

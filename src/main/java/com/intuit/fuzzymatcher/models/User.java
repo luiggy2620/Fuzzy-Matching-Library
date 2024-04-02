@@ -11,11 +11,11 @@ public class User {
     private int id;
     private String name;
     private Date birthdate;
-    private Category[] categoryFrequencyList;
+    private CategoryFrequency[] categoryFrequencyList;
     private String[] languages;
     private int rankOfTime;
 
-    public User(int id, String name, Date birthdate, Category[] categoryFrequencyList, String[] languages, int rankOfTime) {
+    public User(int id, String name, Date birthdate, CategoryFrequency[] categoryFrequencyList, String[] languages, int rankOfTime) {
         this.id = id;
         this.name = name;
         this.birthdate = birthdate;
