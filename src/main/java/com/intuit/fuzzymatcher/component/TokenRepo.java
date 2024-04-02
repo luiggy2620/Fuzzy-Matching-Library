@@ -2,10 +2,11 @@ package com.intuit.fuzzymatcher.component;
 
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.ElementClassification;
-import com.intuit.fuzzymatcher.domain.ElementType;
 import com.intuit.fuzzymatcher.domain.MatchType;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
+import com.intuit.fuzzymatcher.matching_algorithms.CategoryFrequencyMatcher;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -46,6 +47,8 @@ public class TokenRepo {
         Map<Object, Set<Element>> tokenElementSet;
 
         TreeSet<Object> tokenBinaryTree;
+        CategoryFrequencyMatcher categoryFrequencyMatcher;
+        Set<Element> matchElements;
 
         private final Double AGE_PCT_OF = 10D;
         private final Double DATE_PCT_OF = 15777e7D; // 5 years of range
@@ -57,6 +60,8 @@ public class TokenRepo {
                 case NEAREST_NEIGHBORS:
                     tokenBinaryTree = new TreeSet<>();
                 case EQUALITY:
+                case CATEGORY_FREQUENCIES:
+                    categoryFrequencyMatcher = new CategoryFrequencyMatcher();
                     tokenElementSet = new ConcurrentHashMap<>();
             }
         }
@@ -66,6 +71,7 @@ public class TokenRepo {
                 case NEAREST_NEIGHBORS:
                     tokenBinaryTree.add(token.getValue());
                 case EQUALITY:
+                case CATEGORY_FREQUENCIES:
                     Set<Element> elements = tokenElementSet.getOrDefault(token.getValue(), new HashSet<>());
                     elements.add(element);
                     tokenElementSet.put(token.getValue(), elements);
@@ -91,6 +97,25 @@ public class TokenRepo {
                     return tokenBinaryTree.subSet(tokenRange.lower, true, tokenRange.higher, true)
                             .stream()
                             .flatMap(val -> tokenElementSet.get(val).stream()).collect(Collectors.toSet());
+                case CATEGORY_FREQUENCIES:
+                    matchElements = new HashSet<>();
+                    String catRef = (String) token.getValue();
+                    CategoryFrequency[] ref = (CategoryFrequency[]) token.getElement().getPreProcessedValue();
+
+                    for (Map.Entry<Object, Set<Element>> entry : tokenElementSet.entrySet()) {
+                        String catToCompare = (String) entry.getKey();
+                        if (catRef.equals(catToCompare)) {
+                            entry.getValue().forEach(element -> {
+                                CategoryFrequency[] toCompare = (CategoryFrequency[]) element.getPreProcessedValue();
+                                double score = categoryFrequencyMatcher.compare(ref, toCompare);
+                                if (score > token.getElement().getThreshold()) {
+                                    token.getElement().addScore(score, element);
+                                    matchElements.add(element);
+                                }
+                            });
+                        }
+                    }
+                    return matchElements;
 
             }
             return null;

@@ -3,6 +3,7 @@ package com.intuit.fuzzymatcher.function;
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.util.Utils;
 import org.apache.commons.codec.language.Soundex;
 
@@ -62,7 +63,7 @@ public class TokenizerFunction {
         return Utils.getNGrams(elementValueStr, size).map(str -> new Token<String>(str, element));
 
     }
-    
+
     public static Function<Element<String>, Stream<Token<String>>> chainTokenizers(Function<Element<String>, Stream<Token<String>>>... tokenizers) {
         return element -> Arrays.stream(tokenizers).flatMap(fun -> fun.apply(element));
     }
@@ -76,5 +77,19 @@ public class TokenizerFunction {
     public static Function<Element<String[]>, Stream<Token<String>>> generateTokens() {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
                 .map(token -> new Token<String>(token, element));
+    }
+
+    /**
+     * This method generates a tokenizer to convert a list of frequencies into a
+     * stream of tokens where the token is a category of the list of frequency categories
+     * and its element is the list of frequency categories.
+     *
+     * @return a tokenizer for a list of category frequencies.
+     */
+    public static Function<Element<CategoryFrequency[]>, Stream<Token<String>>> categoryTokenizer() {
+        return elem ->
+                Arrays.stream(elem.getPreProcessedValue()).map(item ->
+                        new Token<>(item.getCategory(), elem)
+                );
     }
 }

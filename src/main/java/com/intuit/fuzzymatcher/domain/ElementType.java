@@ -7,6 +7,7 @@ import static com.intuit.fuzzymatcher.domain.MatchType.EQUALITY;
 import static com.intuit.fuzzymatcher.domain.MatchType.NEAREST_NEIGHBORS;
 import static com.intuit.fuzzymatcher.function.PreProcessFunction.*;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.*;
+import static com.intuit.fuzzymatcher.function.TokenizerFunction.categoryTokenizer;
 
 /**
  * Enum to define different types of Element.
@@ -23,7 +24,8 @@ public enum ElementType {
     DATE,
     AGE,
     NUMBER_IN_RANGE,
-    ARRAY_OF_STRINGS;
+    ARRAY_OF_STRINGS,
+    CATEGORY_FREQUENCY;
 
     protected Function getPreProcessFunction() {
         switch (this) {
@@ -44,6 +46,7 @@ public enum ElementType {
                 return arrayPreprocessing();
             case NUMBER_IN_RANGE:
                 return numberInRangePreprocessing();
+            case CATEGORY_FREQUENCY:
             default:
                 return none();
         }
@@ -64,6 +67,8 @@ public enum ElementType {
             case ARRAY_OF_STRINGS:
             case NUMBER_IN_RANGE:
                 return generateTokens();
+            case CATEGORY_FREQUENCY:
+                return categoryTokenizer();
             default:
                 return valueTokenizer();
         }
