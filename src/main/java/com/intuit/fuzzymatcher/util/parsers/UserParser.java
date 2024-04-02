@@ -2,15 +2,13 @@ package com.intuit.fuzzymatcher.util.parsers;
 
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
-import com.intuit.fuzzymatcher.models.Category;
 import com.intuit.fuzzymatcher.models.User;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import static com.intuit.fuzzymatcher.domain.ElementType.DATE;
-import static com.intuit.fuzzymatcher.domain.ElementType.TEXT;
+import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
 public class UserParser {
 
@@ -18,15 +16,15 @@ public class UserParser {
         Document document = new Document.Builder(String.valueOf(user.getId()))
                 .addElement(new Element.Builder<Date>().setValue(user.getBirthdate())
                         .setType(DATE)
+                        .setWeight(2)
                         .createElement())
-                .addElement(new Element.Builder<ArrayList<Category>>().setValue(user.getCategoryFrequencyList())
-                        .setType(TEXT)
-                        .createElement())
-                .addElement(new Element.Builder<ArrayList<String>>().setValue(user.getLanguages())
-                        .setType(TEXT)
+                .addElement(new Element.Builder<String[]>().setValue(user.getLanguages())
+                        .setType(ARRAY_OF_STRINGS)
+                        .setWeight(3)
                         .createElement())
                 .addElement(new Element.Builder<Integer>().setValue(user.getRankOfTime())
-                        .setType(TEXT)
+                        .setType(NUMBER_IN_RANGE)
+                        .setWeight(1)
                         .createElement())
                 .createDocument();
         return document;

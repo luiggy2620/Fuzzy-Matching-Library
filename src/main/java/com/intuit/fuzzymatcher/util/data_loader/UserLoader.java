@@ -17,6 +17,7 @@ public class UserLoader {
     private DateParser dateParser;
 
     public UserLoader() {
+        dateParser = new DateParser();
         loadUsers();
     }
 
@@ -30,7 +31,7 @@ public class UserLoader {
             String name = userJson.getString("name");
             Date birthdate = dateParser.textToDate(userJson.getString("birthdate"));
             JSONArray categoriesJson = userJson.getJSONArray("categoryFrequencyList");
-            ArrayList<Category> categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
+            Category[] categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
             JSONArray languagesJson = userJson.getJSONArray("languages");
             String[] languages = jsonArrayToArray(languagesJson);
             int rankOfTime = userJson.getInt("rankOfTime");
@@ -48,13 +49,13 @@ public class UserLoader {
         return array;
     }
 
-    private ArrayList<Category> jsonArrayToCategoryList(JSONArray jsonArray) {
-        ArrayList<Category> list = new ArrayList<>();
+    private Category[] jsonArrayToCategoryList(JSONArray jsonArray) {
+        Category[] list = new Category[jsonArray.length()];
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject categoryJson = jsonArray.getJSONObject(i);
             String category = categoryJson.getString("category");
             int frequency = categoryJson.getInt("frequency");
-            list.add(new Category(category, frequency));
+            list[i] = new Category(category, frequency);
         }
         return list;
     }

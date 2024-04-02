@@ -11,22 +11,25 @@ import java.util.Map;
 
 public class UserThemselves {
 
-    private User userRef;
-    private List<User> usersToCompare;
     private MatchService matchService;
     private UserParser userParser;
 
-    public UserThemselves(User userRef, List<User> usersToCompare) {
-        this.userRef = userRef;
-        this.usersToCompare = usersToCompare;
+    public UserThemselves() {
         this.matchService = new MatchService();
         this.userParser = new UserParser();
     }
 
-    public Map<String, List<Match<Document>>> match() {
-        Document toCompare = userParser.userToDocument(userRef);
-        List<Document> documentList = userParser.usersToDocuments(usersToCompare);
+    public Map<String, List<Match<Document>>> match(User userRef, List<User> usersToCompare) {
+        Document ref = userParser.userToDocument(userRef);
+        List<Document> toCompare = userParser.usersToDocuments(usersToCompare);
 
-        return matchService.applyMatchByDocId(toCompare, documentList);
+        return matchService.applyMatchByDocId(ref, toCompare);
+    }
+
+    public Map<String, List<Match<Document>>> match(List<User> usersRef, List<User> usersToCompare) {
+        List<Document> ref = userParser.usersToDocuments(usersRef);
+        List<Document> toCompare = userParser.usersToDocuments(usersToCompare);
+
+        return matchService.applyMatchByDocId(ref, toCompare);
     }
 }

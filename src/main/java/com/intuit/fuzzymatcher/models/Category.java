@@ -13,4 +13,8 @@ public class Category {
         this.frequency = frequency;
     }
 
+    @Override
+    public String toString() {
+        return category + "(" + frequency + ")";
+    }
 }

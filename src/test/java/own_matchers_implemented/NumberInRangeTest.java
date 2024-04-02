@@ -1,4 +1,4 @@
-package matcher_test;
+package own_matchers_implemented;
 
 import com.intuit.fuzzymatcher.component.MatchService;
 import com.intuit.fuzzymatcher.domain.Document;
