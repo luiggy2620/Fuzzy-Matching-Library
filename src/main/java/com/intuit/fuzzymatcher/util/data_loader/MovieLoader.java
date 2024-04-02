@@ -52,41 +52,6 @@ public class MovieLoader {
         }
     }
 
-    private Document movieToDocument(Movie movie) {
-        Document document = new Document.Builder(movie.getId() + "")
-                .addElement(new Element.Builder<String>().setValue(movie.getName())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<String>().setValue(movie.getDescription())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<Integer>().setValue(movie.getDurationTime())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<String[]>().setValue(movie.getCategory())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<String[]>().setValue(movie.getLanguages())
-                    .setType(TEXT)
-                    .createElement())
-                .addElement(new Element.Builder<AgeClassification>().setValue(movie.getAgeClassification())
-                    .setType(TEXT)
-                    .createElement())
-                
-            .createDocument();
-            return document;
-        }                            
-
-    public List<Document> moviesToDocumentList() {
-            List<Document> documents = new ArrayList<>();
-    
-            for (Movie movie : movies) {
-                Document document = movieToDocument(movie);
-                documents.add(document);
-            }
-            return documents;
-        }
-
     public List<Movie> getMovies() {
         return movies;
     }

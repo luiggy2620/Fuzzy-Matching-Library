@@ -3,6 +3,7 @@ package com.intuit.fuzzymatcher.domain;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.AbstractMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -39,6 +40,7 @@ public class Element<T> implements Matchable {
     private Function<Element<T>, Stream<Token>> tokenizerFunction;
     private List<Token> tokens;
     private MatchType matchType;
+    private HashMap<Element, Double> scores;
 
     private T preProcessedValue;
 
@@ -53,6 +55,7 @@ public class Element<T> implements Matchable {
         this.tokenizerFunction = tokenizerFunction == null ? type.getTokenizerFunction() : tokenizerFunction;
         this.matchType = matchType == null ? type.getMatchType() : matchType;
         this.neighborhoodRange = neighborhoodRange;
+        this.scores = new HashMap<>();
     }
 
     public ElementClassification getElementClassification() {
@@ -124,10 +127,13 @@ public class Element<T> implements Matchable {
         return this.tokens;
     }
 
-    public double getScore(Integer matchingCount, Element other) {
-        return ((double)matchingCount / (double) getChildCount(other));
+    public void addScore(Double score, Element element) {
+        scores.put(element, score);
     }
 
+    public double getScore(Integer matchingCount, Element other) {
+        return scores.containsKey(other) ? scores.get(other) : ((double) matchingCount / (double) getChildCount(other));
+    }
 
     /**
      * This gets the Max number of tokens present between matching Elements.

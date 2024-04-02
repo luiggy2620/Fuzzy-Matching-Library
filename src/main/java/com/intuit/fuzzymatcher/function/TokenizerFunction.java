@@ -3,6 +3,7 @@ package com.intuit.fuzzymatcher.function;
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.util.Utils;
 import org.apache.commons.codec.language.Soundex;
 
@@ -68,13 +69,27 @@ public class TokenizerFunction {
     }
 
     /**
-     * This method will generate the tokens from the list of numbers that are in a specific range,
-     * where each token is a number and its element is the list of ranges.
+     * Generates tokens from an element containing an array of preprocessed strings.
      *
-     * @return a tokenization function to transform the range list of numbers into tokens.
+     * @return A function that takes an element containing an array of preprocessed strings and returns a stream of tokens.
+     * Each token contains a string and a reference to the original element from which the token was generated.
      */
-    public static Function<Element<String[]>, Stream<Token<String>>> numberInRangeTokenizer() {
+    public static Function<Element<String[]>, Stream<Token<String>>> generateTokens() {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
                 .map(token -> new Token<String>(token, element));
+    }
+
+    /**
+     * This method generates a tokenizer to convert a list of frequencies into a
+     * stream of tokens where the token is a category of the list of frequency categories
+     * and its element is the list of frequency categories.
+     *
+     * @return a tokenizer for a list of category frequencies.
+     */
+    public static Function<Element<CategoryFrequency[]>, Stream<Token<String>>> categoryTokenizer() {
+        return elem ->
+                Arrays.stream(elem.getPreProcessedValue()).map(item ->
+                        new Token<>(item.getCategory(), elem)
+                );
     }
 }
