@@ -1,9 +1,11 @@
 package com.intuit.fuzzymatcher.util.data_loader;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import com.intuit.fuzzymatcher.util.file_readers.json_reader.JsonReader;
+import com.intuit.fuzzymatcher.util.parsers.DateParser;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -17,6 +19,7 @@ import com.intuit.fuzzymatcher.models.User;
 
 public class UserLoader {
     private List<User> users;
+    private DateParser dateParser;
 
     public UserLoader() {
         loadUsers();
@@ -30,7 +33,7 @@ public class UserLoader {
         for (JSONObject userJson : userData) {
             int id = userJson.getInt("id");
             String name = userJson.getString("name");
-            String birthdate = userJson.getString("birthdate");
+            Date birthdate = dateParser.textToDate(userJson.getString("birthdate"));
             JSONArray categoriesJson = userJson.getJSONArray("categoryFrequencyList");
             ArrayList<Category> categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
             JSONArray languagesJson = userJson.getJSONArray("languages");
