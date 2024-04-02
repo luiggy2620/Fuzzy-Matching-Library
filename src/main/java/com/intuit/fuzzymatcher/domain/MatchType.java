@@ -3,5 +3,6 @@ package com.intuit.fuzzymatcher.domain;
 public enum MatchType {
     EQUALITY,
     NEAREST_NEIGHBORS,
-    CATEGORY_FREQUENCIES
+    JARO_WINKLER, // implemented by our group
+    CATEGORY_FREQUENCIES; // implemented by our group
 }

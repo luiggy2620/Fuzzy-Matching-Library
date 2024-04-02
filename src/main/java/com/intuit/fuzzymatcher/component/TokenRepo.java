@@ -6,6 +6,7 @@ import com.intuit.fuzzymatcher.domain.MatchType;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
 import com.intuit.fuzzymatcher.matching_algorithms.CategoryFrequencyMatcher;
+import com.intuit.fuzzymatcher.matching_algorithms.JaroWinkler;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
 
 import java.util.*;
@@ -47,11 +48,13 @@ public class TokenRepo {
         Map<Object, Set<Element>> tokenElementSet;
 
         TreeSet<Object> tokenBinaryTree;
-        CategoryFrequencyMatcher categoryFrequencyMatcher;
         Set<Element> matchElements;
+        CategoryFrequencyMatcher categoryFrequencyMatcher;
+        JaroWinkler jaroWinkler;
 
         private final Double AGE_PCT_OF = 10D;
         private final Double DATE_PCT_OF = 15777e7D; // 5 years of range
+        private final Double TEXT_JARO_THRESHOLD = 0.65;
 
 
         Repo(MatchType matchType) {
@@ -60,7 +63,9 @@ public class TokenRepo {
                 case NEAREST_NEIGHBORS:
                     tokenBinaryTree = new TreeSet<>();
                 case EQUALITY:
+                case JARO_WINKLER:
                 case CATEGORY_FREQUENCIES:
+                    jaroWinkler = new JaroWinkler();
                     categoryFrequencyMatcher = new CategoryFrequencyMatcher();
                     tokenElementSet = new ConcurrentHashMap<>();
             }
@@ -72,6 +77,7 @@ public class TokenRepo {
                     tokenBinaryTree.add(token.getValue());
                 case EQUALITY:
                 case CATEGORY_FREQUENCIES:
+                case JARO_WINKLER:
                     Set<Element> elements = tokenElementSet.getOrDefault(token.getValue(), new HashSet<>());
                     elements.add(element);
                     tokenElementSet.put(token.getValue(), elements);
@@ -108,7 +114,7 @@ public class TokenRepo {
                             entry.getValue().forEach(element -> {
                                 CategoryFrequency[] toCompare = (CategoryFrequency[]) element.getPreProcessedValue();
                                 double score = categoryFrequencyMatcher.compare(ref, toCompare);
-                                if (score > token.getElement().getThreshold()) {
+                                if (score >= token.getElement().getThreshold()) {
                                     token.getElement().addScore(score, element);
                                     matchElements.add(element);
                                 }
@@ -116,7 +122,22 @@ public class TokenRepo {
                         }
                     }
                     return matchElements;
-
+                case JARO_WINKLER:
+                    matchElements = new HashSet<>();
+                    String textRef = (String) token.getValue();
+                    for (Map.Entry<Object, Set<Element>> entry : tokenElementSet.entrySet()) {
+                        String textToCompare = (String) entry.getKey();
+                        double result = jaroWinkler.compare(textRef, textToCompare);
+                        if (result >= TEXT_JARO_THRESHOLD) {
+                            entry.getValue().forEach(element -> {
+                                if (element.getValue().equals(entry.getKey())) {
+                                    token.getElement().addScore(result, element);
+                                }
+                            });
+                            matchElements.addAll(tokenElementSet.get(entry.getKey()));
+                        }
+                    }
+                    return matchElements;
             }
             return null;
         }

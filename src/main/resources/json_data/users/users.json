@@ -81,7 +81,7 @@
                 "frequency": 8
             }
         ],
-        "languages": ["English", "Spanish", "Arab"],
+        "languages": ["English", "Spanish", "Arabic"],
         "rankOfTime": 125
     },
     {
@@ -302,7 +302,7 @@
                 "frequency": 9
             }
         ],
-        "languages": ["Spanish", "English", "Portuguese", "Arab", "Italian"],
+        "languages": ["Spanish", "English", "Portuguese", "Arabic", "Italian"],
         "rankOfTime": 145
     },
     {
