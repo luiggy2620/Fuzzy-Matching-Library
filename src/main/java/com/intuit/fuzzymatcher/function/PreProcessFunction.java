@@ -4,6 +4,7 @@ import com.intuit.fuzzymatcher.component.Dictionary;
 import com.intuit.fuzzymatcher.util.Utils;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -148,5 +149,36 @@ public class PreProcessFunction<T>{
      */
     public static Function none() {
         return obj -> obj;
+    }
+
+    /**
+     * Returns a Function that removes spaces from a string.
+     * Spaces are defined as any whitespace character (space, tab, newline)
+     *
+     * @return A Function that removes spaces from a string.
+     */
+    public static Function<String, String> removeSpaces() {
+        return (obj) -> obj.replaceAll("\\s+", "");
+    }
+
+    public static Function<String, String> removeSpecialArrayChar() {
+        return (str) -> str.replaceAll("[^a-z0-9]+", "");
+    }
+
+
+    public static Function<String[], String[]> arrayPreprocessing() {
+        return (array) -> {
+            Function<String, String> preprocessingPipeline = (str) -> {
+                str = str.toLowerCase();
+                str = removeSpecialArrayChar().apply(str);
+                str = str.trim();
+                str = removeSpaces().apply(str);
+                return str;
+            };
+
+            return Arrays.stream(array)
+                    .map(preprocessingPipeline)
+                    .toArray(String[]::new);
+        };
     }
 }

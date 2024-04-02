@@ -22,7 +22,8 @@ public enum ElementType {
     PHONE,
     NUMBER,
     DATE,
-    AGE;
+    AGE,
+    ARRAY_OF_STRINGS;
 
     protected Function getPreProcessFunction() {
         switch (this) {
@@ -39,6 +40,8 @@ public enum ElementType {
             case NUMBER:
             case AGE:
                 return numberPreprocessing();
+            case ARRAY_OF_STRINGS:
+                return arrayPreprocessing();
             default:
                 return none();
         }
@@ -56,6 +59,8 @@ public enum ElementType {
                 return triGramTokenizer();
             case PHONE:
                 return decaGramTokenizer();
+            case ARRAY_OF_STRINGS:
+                return arrayTokenizer();
             default:
                 return valueTokenizer();
         }

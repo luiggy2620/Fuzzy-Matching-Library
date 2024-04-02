@@ -66,4 +66,14 @@ public class TokenizerFunction {
     public static Function<Element<String>, Stream<Token<String>>> chainTokenizers(Function<Element<String>, Stream<Token<String>>>... tokenizers) {
         return element -> Arrays.stream(tokenizers).flatMap(fun -> fun.apply(element));
     }
+
+    public static Function<Element<String[]>, Stream<Token<String>>> arrayTokenizer() {
+        return element -> {
+            return Arrays.stream(element.getPreProcessedValue()).map(s -> {
+                Token token = new Token<>(s, element);
+                System.out.println(token);
+                return token;
+            });
+        };
+    }
 }

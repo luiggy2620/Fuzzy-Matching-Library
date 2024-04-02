@@ -1,6 +1,7 @@
 package com.intuit.fuzzymatcher.util.data_loader;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import com.intuit.fuzzymatcher.util.file_readers.json_reader.JsonReader;
@@ -36,7 +37,7 @@ public class UserLoader {
             JSONArray categoriesJson = userJson.getJSONArray("categoryFrequencyList");
             ArrayList<Category> categoryFrequencyList = jsonArrayToCategoryList(categoriesJson);
             JSONArray languagesJson = userJson.getJSONArray("languages");
-            ArrayList<String> languages = jsonArrayToList(languagesJson);
+            String[] languages = jsonArrayToArray(languagesJson);
             int rankOfTime = userJson.getInt("rankOfTime");
 
             User user = new User(id, name, birthdate, categoryFrequencyList, languages, rankOfTime);
@@ -44,12 +45,12 @@ public class UserLoader {
         }
     }
 
-    private ArrayList<String> jsonArrayToList(JSONArray jsonArray) {
-        ArrayList<String> list = new ArrayList<>();
+    private String[] jsonArrayToArray(JSONArray jsonArray) {
+        String[] array = new String[jsonArray.length()];
         for (int i = 0; i < jsonArray.length(); i++) {
-            list.add(jsonArray.getString(i));
+            array[i] = jsonArray.getString(i);
         }
-        return list;
+        return array;
     }
 
     private ArrayList<Category> jsonArrayToCategoryList(JSONArray jsonArray) {
@@ -80,9 +81,9 @@ public class UserLoader {
                                 .collect(Collectors.joining(", ")))
                         .setType(TEXT)
                         .createElement())
-                .addElement(new Element.Builder<ArrayList<String>>().setValue(user.getLanguages())
-                    .setType(TEXT)
-                    .createElement())
+                .addElement(new Element.Builder<String[]>().setValue(user.getLanguages())
+                        .setType(TEXT)
+                        .createElement())
                 .addElement(new Element.Builder<Integer>().setValue(user.getRankOfTime())
                     .setType(TEXT)
                     .createElement())
