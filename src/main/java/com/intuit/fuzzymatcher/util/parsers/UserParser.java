@@ -11,8 +11,17 @@ import java.util.List;
 
 import static com.intuit.fuzzymatcher.domain.ElementType.*;
 
+/**
+ * This class provides methods for parsing User objects into Document objects.
+ */
 public class UserParser {
 
+    /**
+     * This method converts a user into a fuzzy matcher library document.
+     *
+     * @param user the data to be converted
+     * @return the document object representing the User
+     */
     public Document userToDocument(User user) {
         Document document = new Document.Builder(String.valueOf(user.getId()))
                 .addElement(new Element.Builder<Date>().setValue(user.getBirthdate())
@@ -35,6 +44,12 @@ public class UserParser {
         return document;
     }
 
+    /**
+     * This method converts a list of user objects into a list of document objects.
+     *
+     * @param users the list of user objects to be converted
+     * @return the list of document objects representing the Users
+     */
     public List<Document> usersToDocuments(List<User> users) {
         List<Document> documents = new ArrayList<>();
 

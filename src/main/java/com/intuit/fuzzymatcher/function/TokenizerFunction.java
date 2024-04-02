@@ -79,6 +79,13 @@ public class TokenizerFunction {
                 .map(token -> new Token<String>(token, element));
     }
 
+    /**
+     * This method generates a tokenizer to convert a list of frequencies into a
+     * stream of tokens where the token is a category of the list of frequency categories
+     * and its element is the list of frequency categories.
+     *
+     * @return a tokenizer for a list of category frequencies.
+     */
     public static Function<Element<CategoryFrequency[]>, Stream<Token<String>>> categoryTokenizer() {
         return elem ->
                 Arrays.stream(elem.getPreProcessedValue()).map(item ->
