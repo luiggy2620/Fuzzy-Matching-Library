@@ -3,7 +3,7 @@ package application_matchers;
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Match;
 import com.intuit.fuzzymatcher.matchers.UserThemselves;
-import com.intuit.fuzzymatcher.models.Category;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.models.User;
 import com.intuit.fuzzymatcher.util.data_loader.UserLoader;
 import com.intuit.fuzzymatcher.util.parsers.DateParser;
@@ -35,8 +35,10 @@ public class UserThemselvesTest {
                 10000,
                 "Luiggy Mamani",
                 new DateParser().textToDate("2003-09-30"),
-                new Category[]{
-                        new Category("Action", 1),
+                new CategoryFrequency[]{
+                        new CategoryFrequency("Action", 10),
+                        new CategoryFrequency("Crime", 5),
+                        new CategoryFrequency("Comedy", 5),
                 },
                 new String[]{
                         "English", "Spanish"
@@ -55,7 +57,7 @@ public class UserThemselvesTest {
             });
         });
 
-        assertEquals(3, found);
+        assertEquals(4, found);
     }
 
 }
