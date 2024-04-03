@@ -1,10 +1,12 @@
 package com.intuit.fuzzymatcher.function;
 
 import com.intuit.fuzzymatcher.component.Dictionary;
+import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.util.Utils;
 import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
 import org.apache.commons.lang3.StringUtils;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Function;
@@ -206,6 +208,17 @@ public class PreProcessFunction<T> {
             return Arrays.stream(array)
                     .map(preprocessingPipeline)
                     .toArray(String[]::new);
+        };
+    }
+
+    public static Function<CategoryFrequency[], String[]> justCategoriesPreprocessor() {
+        return categoryFrequencies -> {
+            String[] categories = new String[categoryFrequencies.length];
+            for (int i = 0; i < categories.length; i++) {
+                categories[i] = categoryFrequencies[i].getCategory();
+            }
+
+            return categories;
         };
     }
 }
