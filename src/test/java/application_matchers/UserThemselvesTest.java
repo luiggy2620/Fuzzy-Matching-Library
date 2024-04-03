@@ -60,4 +60,35 @@ public class UserThemselvesTest {
         assertEquals(4, found);
     }
 
+    @Test
+    public void userToUsersWithLimitTest() {
+        User userRef = new User(
+                10000,
+                "Javier Fernandez Garcia",
+                new DateParser().textToDate("1990-03-15"),
+                new CategoryFrequency[]{
+                        new CategoryFrequency("Action", 10),
+                        new CategoryFrequency("Crime", 5),
+                },
+                new String[]{
+                        "English", "Spanish"
+                },
+                90
+        );
+
+        List<User> usersToCompare = userLoader.getUsers();
+
+        int limit = 1;
+        Map<String, List<Match<Document>>> result =
+                userThemselves.match(userRef, usersToCompare, limit);
+
+        result.entrySet().forEach(entry -> {
+            entry.getValue().forEach(match -> {
+                found++;
+            });
+        });
+
+        assertEquals(limit, found);
+    }
+
 }
