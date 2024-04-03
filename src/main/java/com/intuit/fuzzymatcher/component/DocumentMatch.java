@@ -21,6 +21,14 @@ public class DocumentMatch {
         this.elementMatch = new ElementMatch();
     }
 
+    public Stream<Match<Document>> matchDocuments(Document document) {
+        Set<Element> elements = document.getPreProcessedElement();
+        Set<Match<Element>> eleMatches = elements.stream()
+                .flatMap(element -> elementMatch.matchElement(element).stream())
+                .collect(Collectors.toSet());
+        return documentThresholdMatching(document, eleMatches);
+    }
+
     /**
      * Executes matching of a document stream
      *
@@ -28,16 +36,11 @@ public class DocumentMatch {
      * @return Stream of Match of Document type objects
      */
     public Stream<Match<Document>> matchDocuments(Stream<Document> documents) {
+        return documents.flatMap(this::matchDocuments);
+    }
 
-        Stream<Match<Document>> documentMatch = documents.flatMap(document -> {
-            Set<Element> elements = document.getPreProcessedElement();
-            Set<Match<Element>> eleMatches = elements.stream()
-                    .flatMap(element -> elementMatch.matchElement(element).stream())
-                    .collect(Collectors.toSet());
-            return documentThresholdMatching(document, eleMatches);
-        });
-
-        return documentMatch;
+    public Stream<Match<Document>> matchDocuments(Stream<Document> documents, int limit) {
+        return documents.flatMap(this::matchDocuments).limit(limit);
     }
 
     private Stream<Match<Document>> documentThresholdMatching(Document document, Set<Match<Element>> matchingElements) {
