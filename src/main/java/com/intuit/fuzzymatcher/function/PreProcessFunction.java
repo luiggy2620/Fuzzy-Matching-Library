@@ -222,22 +222,18 @@ public class PreProcessFunction<T> {
             return categories;
         };
     }
-    public static Function<AgeClassification, String[]> ageRangePreprocessing() {
-        System.out.println("AFUERA");
-        return (ageClassification) -> {
-            System.out.println("DENTRO");
 
-            int minAge = ageClassification.getMinAge();
-            int maxAge = ageClassification.getMaxAge();
-            int range = maxAge - minAge;
-            String[] ageRange = new String[range + 1];
+    public static Function<AgeClassification, AgeClassification> ageRangePreprocessing() {
+        return (ageClassification) -> ageClassification;
+    }
 
-            for (int i = 0; i < range; i++) {
-                ageRange[i] = Integer.toString(minAge + i);
-            }
-
-            return ageRange;
-        };
+    private static String[] generarArray(int min, int max) {
+        int longitud = max - min + 1;
+        String[] array = new String[longitud];
+        for (int i = 0; i < longitud; i++) {
+            array[i] = String.valueOf(min + i);
+        }
+        return array;
     }
    
 

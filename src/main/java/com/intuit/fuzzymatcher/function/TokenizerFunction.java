@@ -4,6 +4,7 @@ import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.util.Utils;
 import org.apache.commons.codec.language.Soundex;
 
@@ -95,4 +96,10 @@ public class TokenizerFunction {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
                 .map(token -> new Token<String>(token, element));
     }
+    public static Function<Element<AgeClassification>, Stream<Token<Integer>>> ageGenerateTokens() {
+    return (element) -> Stream.of(
+        new Token<>(element.getPreProcessedValue().getMinAge(), element),
+        new Token<>(element.getPreProcessedValue().getMaxAge(), element)
+    );
+}
 }

@@ -75,7 +75,7 @@ public enum ElementType {
             case CATEGORY_FREQUENCY:
                 return categoryTokenizer();
             case AGE_CLASSIFICATION:
-                return numberInRangeTokenizer();
+                return ageGenerateTokens();
             default:
                 return valueTokenizer();
         }
@@ -88,6 +88,7 @@ public enum ElementType {
             case NUMBER:
             case DATE:
             case AGE:
+            case AGE_CLASSIFICATION:
                 return NEAREST_NEIGHBORS;
             default:
                 return EQUALITY;
