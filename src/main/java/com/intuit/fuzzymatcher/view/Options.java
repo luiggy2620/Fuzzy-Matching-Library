@@ -1,5 +1,11 @@
 package com.intuit.fuzzymatcher.view;
+import com.intuit.fuzzymatcher.domain.Document;
+import com.intuit.fuzzymatcher.domain.Match;
+import com.intuit.fuzzymatcher.matchers.UserThemselves;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
+import com.intuit.fuzzymatcher.models.User;
+import com.intuit.fuzzymatcher.util.data_loader.UserLoader;
+import com.intuit.fuzzymatcher.util.generators.IdentifierGenerator;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -11,6 +17,10 @@ public class Options {
     Print print = new Print();
     List<CategoryFrequency> categoryFrequencies = new ArrayList<>();
     List<String> languagesList = new ArrayList<>();
+    private final UserLoader userLoader = new UserLoader();
+    private final UserThemselves userThemselves = new UserThemselves();
+
+    private int found = 0;
 
     private final Map<Integer, String> categoryMap = new HashMap<>();
     {
@@ -82,6 +92,30 @@ public class Options {
         CategoryFrequency[] categoryFrequencies = getCategoryFrequencies();
         String[] languages = askForPreferredLanguages();
         int rankOfTime = askForRankOfTime();
+        User user = new User(new IdentifierGenerator().generateUniqueId(),
+                nameUser, birthday, categoryFrequencies, languages,
+                rankOfTime);
+        List<User> usersToCompare = userLoader.getUsers();
+        Map<String, List<Match<Document>>> result =
+                userThemselves.match(user, usersToCompare, 5);
+        printResult(result);
+        printMenu();
+    }
+
+    private void printResult(Map<String, List<Match<Document>>> result) {
+        result.entrySet().forEach(entry -> {
+            entry.getValue().forEach(match -> {
+                match.getMatchedWith().getElements().forEach(element -> {
+                    if (element.getValue() instanceof Object[]) {
+                        System.out.println(Arrays.deepToString((Object[]) element.getValue()));
+                    } else {
+                        System.out.println(element);
+                    }
+                });
+                System.out.println();
+                found++;
+            });
+        });
     }
 
     public String[] askForPreferredLanguages() {
@@ -255,7 +289,7 @@ public class Options {
 
     private String askOtherCategory(int option) {
         print.printCategoryUserLike();
-        String otherCategory = scanner.nextLine();
+        String otherCategory = scanner.nextLine().trim();
         if (isCategorySelected(otherCategory)){
             print.printCategoryAlreadySelected(otherCategory, 15);
             return askOtherCategory(15);
