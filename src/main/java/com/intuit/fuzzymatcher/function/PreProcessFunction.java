@@ -9,6 +9,8 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.lang.reflect.Array;
 import java.time.LocalDate;
+import java.time.Period;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Date;
@@ -228,16 +230,19 @@ public class PreProcessFunction<T> {
 
     public static Function<AgeClassification, AgeClassification> ageRangePreprocessing() {
         return (ageClassification) -> ageClassification;
-    public static Function<Date, String[]> ageRangePreprocessing(int range) {
+    }
+
+    public static Function<Date, String[]> userAgeRangePreprocessing(int range) {
         return (age) -> {
-            LocalDate birthdate = LocalDate.parse(age.toString(), DateTimeFormatter.ISO_DATE);
-            LocalDate currentDate = LocalDate.now();
-            int actualAge = currentDate.getYear() - birthdate.getYear();
-            return NumRangeGenerator.generate(actualAge, range);
+            LocalDate birth = age.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate actualDate = LocalDate.now();
+            Period period = Period.between(birth, actualDate);
+            int actualAge = period.getYears();
+            return NumRangeGenerator.generateInt(actualAge, range);
         };
     }
-    public static Function<Date, String[]> ageRangePreprocessing() {
-        return ageRangePreprocessing(2);
+    public static Function<Date, String[]> userAgeRangePreprocessing() {
+        return userAgeRangePreprocessing(2);
     }
 
 }

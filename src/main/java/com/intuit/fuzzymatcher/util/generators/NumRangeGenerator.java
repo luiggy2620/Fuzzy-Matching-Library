@@ -24,4 +24,15 @@ public class NumRangeGenerator {
         return numbers;
     }
 
+    public static String[] generateInt(int num, int range) {
+        int totalRange = (range * 2) + 1;
+        int min = num - range;
+        String[] numbers = new String[totalRange];
+        for (int i = 0; i < totalRange; i++) {
+            numbers[i] = String.valueOf(min);
+            min++;
+        }
+
+        return numbers;
+    }
 }

@@ -115,12 +115,12 @@ public class TokenizerFunction {
         }
 
         return tokens.stream();
-    };
-}
+        };
+    }
 
-    public static Function<Element<String[]>, Stream<Token<String>>> ageGenerateTokens() {
+    public static Function<Element<String[]>, Stream<Token<Integer>>> userAgeGenerateTokens() {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
                 .mapToInt(Integer::parseInt)
-                .mapToObj(token -> new Token<String>(String.valueOf(token), element)); // Convierte los enteros a tokens
+                .mapToObj(token -> new Token<Integer>(token, element));
     }
 }
