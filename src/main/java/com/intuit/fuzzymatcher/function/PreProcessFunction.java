@@ -8,7 +8,10 @@ import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
 import org.apache.commons.lang3.StringUtils;
 
 import java.lang.reflect.Array;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -225,6 +228,16 @@ public class PreProcessFunction<T> {
 
     public static Function<AgeClassification, AgeClassification> ageRangePreprocessing() {
         return (ageClassification) -> ageClassification;
+    public static Function<Date, String[]> ageRangePreprocessing(int range) {
+        return (age) -> {
+            LocalDate birthdate = LocalDate.parse(age.toString(), DateTimeFormatter.ISO_DATE);
+            LocalDate currentDate = LocalDate.now();
+            int actualAge = currentDate.getYear() - birthdate.getYear();
+            return NumRangeGenerator.generate(actualAge, range);
+        };
+    }
+    public static Function<Date, String[]> ageRangePreprocessing() {
+        return ageRangePreprocessing(2);
     }
 
 }

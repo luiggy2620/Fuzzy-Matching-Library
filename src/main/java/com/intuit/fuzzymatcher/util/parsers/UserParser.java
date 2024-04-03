@@ -99,6 +99,17 @@ public class UserParser {
         return document;
     }
 
+    /*public Document userToDocumentForMovieByAge(User user) {
+        Document document = new Document.Builder("user-" + user.getId())
+                .
+                .addElement(new Element.Builder<Integer>().setValue(user.getRankOfTime())
+                        .setType(NUMBER_IN_RANGE)
+                        .setWeight(2)
+                        .createElement())
+                .createDocument();
+        return document;
+    }*/
+
     /**
      * This method converts a list of user objects into a list of document objects specifically tailored for movie matching.
      *
