@@ -2,16 +2,24 @@ package com.intuit.fuzzymatcher.util.generators;
 
 import java.util.Random;
 
+/**
+ * This class is responsible for generating unique identifiers.
+ */
 public class IdentifierGenerator {
 
-    private Random rand;
+    private Random random;
 
     public IdentifierGenerator() {
-        rand = new Random();
+        random = new Random();
     }
 
+    /**
+     * Generates a unique identifier.
+     *
+     * @return an integer representing the unique identifier
+     */
     public int generateUniqueId() {
-        return rand.nextInt(901) + 100;
+        return random.nextInt(901) + 100;
     }
 
 }

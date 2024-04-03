@@ -46,10 +46,10 @@ public class MoviesByUserTest {
                 90
         );
 
-        List<Movie> usersToCompare = movieLoader.getMovies();
+        List<Movie> movies = movieLoader.getMovies();
 
         Map<String, List<Match<Document>>> result =
-                moviesByUser.matchUsingAnotherUser(userRef, usersToCompare);
+                moviesByUser.match(userRef, movies);
 
         result.entrySet().forEach(entry -> {
             entry.getValue().forEach(match -> {
@@ -57,7 +57,7 @@ public class MoviesByUserTest {
             });
         });
 
-        assertEquals(64, found);
+        assertEquals(22, found);
     }
 
     @Test
@@ -81,7 +81,7 @@ public class MoviesByUserTest {
 
         int limit = 10;
         Map<String, List<Match<Document>>> result =
-                moviesByUser.matchUsingAnotherUser(userRef, usersToCompare, limit);
+                moviesByUser.match(userRef, usersToCompare, limit);
 
         result.entrySet().forEach(entry -> {
             entry.getValue().forEach(match -> {

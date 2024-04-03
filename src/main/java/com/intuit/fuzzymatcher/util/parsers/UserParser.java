@@ -74,6 +74,12 @@ public class UserParser {
         return documents;
     }
 
+    /**
+     * This method converts a user into a fuzzy matcher library document specifically tailored for movies.
+     *
+     * @param user the user data to be converted
+     * @return the document object representing the User for movie matching
+     */
     public Document userToDocumentForMovie(User user) {
         Document document = new Document.Builder("user-" + user.getId())
                 .addElement(new Element.Builder<CategoryFrequency[]>().setValue(user.getCategoryFrequencyList())
@@ -93,6 +99,12 @@ public class UserParser {
         return document;
     }
 
+    /**
+     * This method converts a list of user objects into a list of document objects specifically tailored for movie matching.
+     *
+     * @param users the list of user objects to be converted
+     * @return the list of document objects representing the Users for movie matching
+     */
     public List<Document> usersToDocumentsForMovie(List<User> users) {
         List<Document> documents = new ArrayList<>();
 
@@ -103,6 +115,12 @@ public class UserParser {
         return documents;
     }
 
+    /**
+     * This method converts a document generated from matching into a user object.
+     *
+     * @param document the document representing the matched user
+     * @return the User object reconstructed from the document
+     */
     public User documentToUser(Document document) {
         int id = identifierGenerator.generateUniqueId();
         String name = "similar-user-" + id;
@@ -122,6 +140,12 @@ public class UserParser {
         return new User(id, name, birthdate, categoryFrequencyList, languages, rankOfTime);
     }
 
+    /**
+     * This method converts a result map generated from matching into a list of user objects.
+     *
+     * @param result the result map obtained from matching
+     * @return the list of User objects reconstructed from the result map
+     */
     public List<User> resultMatchingToUsers(Map<String, List<Match<Document>>> result) {
         List<User> users = new ArrayList<>();
 
