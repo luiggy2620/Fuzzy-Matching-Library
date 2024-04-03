@@ -81,6 +81,22 @@ public class MatchService {
     }
 
     /**
+     * Use this to check duplicate for a new record, where it checks whether a new Document is a duplicate in existing list
+     * Data is aggregated by a given Document Id
+     *
+     * @param document  the document to match
+     * @param matchWith the list of documents to match against
+     * @param limit is the limit of the results
+     * @return a map containing the grouping of each document id and its corresponding matches
+     */
+    public Map<String, List<Match<Document>>> applyMatchByDocId(
+            Document document, List<Document> matchWith, int limit
+    ) {
+        DocumentMatch documentMatch = new DocumentMatch();
+        return applyMatchByDocId(Arrays.asList(document), matchWith, limit);
+    }
+
+    /**
      * Use this for De-duplication of data, where for a given list of documents it finds duplicates
      * Data is aggregated by a given Document Id
      *
@@ -111,6 +127,21 @@ public class MatchService {
                     document.setSource(true);
                     return document;
                 })))
+                .collect(Collectors.groupingBy(match -> match.getData().getKey()));
+    }
+
+    public Map<String, List<Match<Document>>> applyMatchByDocId(
+            List<Document> documents, List<Document> matchWith, int limit
+    ) {
+        DocumentMatch documentMatch = new DocumentMatch();
+        return documentMatch.matchDocuments(Stream.concat(
+                        matchWith.stream().map(document -> {
+                            document.setSource(false);
+                            return document;
+                        }), documents.stream().map(document -> {
+                            document.setSource(true);
+                            return document;
+                        })), limit)
                 .collect(Collectors.groupingBy(match -> match.getData().getKey()));
     }
 
