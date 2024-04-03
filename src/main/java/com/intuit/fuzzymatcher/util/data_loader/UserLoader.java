@@ -7,6 +7,7 @@ import java.util.List;
 import com.intuit.fuzzymatcher.util.file_readers.json_reader.JsonReader;
 import com.intuit.fuzzymatcher.util.parsers.DateParser;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
@@ -54,7 +55,12 @@ public class UserLoader {
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject categoryJson = jsonArray.getJSONObject(i);
             String category = categoryJson.getString("category");
-            int frequency = categoryJson.getInt("frequency");
+            int frequency;
+            try {
+                frequency = categoryJson.getInt("frequency");
+            } catch (JSONException e) {
+                frequency = 0;
+            }
             list[i] = new CategoryFrequency(category, frequency);
         }
         return list;
