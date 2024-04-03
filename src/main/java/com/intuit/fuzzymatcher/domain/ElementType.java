@@ -26,7 +26,7 @@ public enum ElementType {
     ARRAY_OF_STRINGS, // implemented by our group
     CATEGORY_FREQUENCY, // implemented by our group
     TEXT_JARO_WINKLER, // implemented by our group
-    AGE_CLASSIFICATION;
+    AGE_CLASSIFICATION; // implemented by our group
 
     protected Function getPreProcessFunction() {
         switch (this) {

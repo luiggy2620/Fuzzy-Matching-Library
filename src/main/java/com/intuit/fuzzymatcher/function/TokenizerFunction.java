@@ -8,8 +8,11 @@ import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.util.Utils;
 import org.apache.commons.codec.language.Soundex;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /**
@@ -92,14 +95,27 @@ public class TokenizerFunction {
                 Arrays.stream(elem.getPreProcessedValue()).map(item ->
                         new Token<>(item.getCategory(), elem)
                 );
-    public static Function<Element<String[]>, Stream<Token<String>>> ageTokenizer() {
-        return (element) -> Arrays.stream(element.getPreProcessedValue())
-                .map(token -> new Token<String>(token, element));
     }
+
+    /**
+     * The ageGenerateTokens() method generates a tokenizer that converts an Element<AgeClassification>
+     * element into a Stream of tokens. Each token has an integer value representing an age and a reference
+     * to the corresponding Element<AgeClassification> element.
+     * 
+     * @return a tokenizer that generates a Stream of tokens for the ages.
+     */
     public static Function<Element<AgeClassification>, Stream<Token<Integer>>> ageGenerateTokens() {
-    return (element) -> Stream.of(
-        new Token<>(element.getPreProcessedValue().getMinAge(), element),
-        new Token<>(element.getPreProcessedValue().getMaxAge(), element)
-    );
+    return (element) -> {
+        int minAge = element.getPreProcessedValue().getMinAge();
+        int maxAge = element.getPreProcessedValue().getMaxAge();
+        List<Token<Integer>> tokens = new ArrayList<>();
+
+        for (int i = minAge; i <= maxAge; i++) {
+            tokens.add(new Token<>(i, element));
+        }
+
+        return tokens.stream();
+    };
 }
+
 }

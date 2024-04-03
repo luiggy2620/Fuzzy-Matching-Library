@@ -227,15 +227,4 @@ public class PreProcessFunction<T> {
         return (ageClassification) -> ageClassification;
     }
 
-    private static String[] generarArray(int min, int max) {
-        int longitud = max - min + 1;
-        String[] array = new String[longitud];
-        for (int i = 0; i < longitud; i++) {
-            array[i] = String.valueOf(min + i);
-        }
-        return array;
-    }
-   
-
-
 }
