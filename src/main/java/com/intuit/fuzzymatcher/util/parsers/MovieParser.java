@@ -2,6 +2,7 @@ package com.intuit.fuzzymatcher.util.parsers;
 
 import com.intuit.fuzzymatcher.domain.Document;
 import com.intuit.fuzzymatcher.domain.Element;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.models.Movie;
 
 import java.util.ArrayList;
@@ -40,6 +41,10 @@ public class MovieParser {
                         .createElement())
                 .addElement(new Element.Builder<String[]>().setValue(movie.getLanguages())
                         .setType(ARRAY_OF_STRINGS)
+                        .setWeight(3)
+                        .createElement())
+                .addElement(new Element.Builder<AgeClassification>().setValue(movie.getAgeClassification())
+                        .setType(AGE_CLASSIFICATION)
                         .setWeight(3)
                         .createElement())
                 .createDocument();
