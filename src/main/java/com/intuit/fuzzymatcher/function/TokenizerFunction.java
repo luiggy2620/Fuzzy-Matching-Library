@@ -91,5 +91,8 @@ public class TokenizerFunction {
                 Arrays.stream(elem.getPreProcessedValue()).map(item ->
                         new Token<>(item.getCategory(), elem)
                 );
+    public static Function<Element<String[]>, Stream<Token<String>>> ageTokenizer() {
+        return (element) -> Arrays.stream(element.getPreProcessedValue())
+                .map(token -> new Token<String>(token, element));
     }
 }

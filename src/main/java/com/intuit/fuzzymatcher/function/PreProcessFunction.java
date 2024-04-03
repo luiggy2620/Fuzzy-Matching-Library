@@ -2,6 +2,7 @@ package com.intuit.fuzzymatcher.function;
 
 import com.intuit.fuzzymatcher.component.Dictionary;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.util.Utils;
 import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
 import org.apache.commons.lang3.StringUtils;
@@ -221,4 +222,24 @@ public class PreProcessFunction<T> {
             return categories;
         };
     }
+    public static Function<AgeClassification, String[]> ageRangePreprocessing() {
+        System.out.println("AFUERA");
+        return (ageClassification) -> {
+            System.out.println("DENTRO");
+
+            int minAge = ageClassification.getMinAge();
+            int maxAge = ageClassification.getMaxAge();
+            int range = maxAge - minAge;
+            String[] ageRange = new String[range + 1];
+
+            for (int i = 0; i < range; i++) {
+                ageRange[i] = Integer.toString(minAge + i);
+            }
+
+            return ageRange;
+        };
+    }
+   
+
+
 }

@@ -25,7 +25,8 @@ public enum ElementType {
     NUMBER_IN_RANGE, // implemented by our group
     ARRAY_OF_STRINGS, // implemented by our group
     CATEGORY_FREQUENCY, // implemented by our group
-    TEXT_JARO_WINKLER; // implemented by our group
+    TEXT_JARO_WINKLER, // implemented by our group
+    AGE_CLASSIFICATION;
 
     protected Function getPreProcessFunction() {
         switch (this) {
@@ -48,6 +49,8 @@ public enum ElementType {
             case NUMBER_IN_RANGE:
                 return numberInRangePreprocessing();
             case CATEGORY_FREQUENCY:
+            case AGE_CLASSIFICATION:
+                return ageRangePreprocessing();
             default:
                 return none();
         }
@@ -71,6 +74,8 @@ public enum ElementType {
                 return generateTokens();
             case CATEGORY_FREQUENCY:
                 return categoryTokenizer();
+            case AGE_CLASSIFICATION:
+                return numberInRangeTokenizer();
             default:
                 return valueTokenizer();
         }
