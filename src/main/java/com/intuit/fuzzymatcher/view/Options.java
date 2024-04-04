@@ -20,9 +20,9 @@ public class Options {
 
     Scanner scanner = new Scanner(System.in);
     Print print = new Print();
-    List<CategoryFrequency> categoryFrequencies = new ArrayList<>();
-    List<String> languagesList = new ArrayList<>();
-    List<String> categoryListMovie = new ArrayList<>();
+    List<CategoryFrequency> categoryFrequencies;
+    List<String> languagesList;
+    List<String> categoryListMovie;
     private final UserLoader userLoader = new UserLoader();
     private final UserThemselves userThemselves = new UserThemselves();
     private final MovieThemselves movieThemselves = new MovieThemselves();
@@ -81,6 +81,9 @@ public class Options {
     }
 
     public void printMenu() {
+        categoryFrequencies = new ArrayList<>();
+        languagesList = new ArrayList<>();
+        categoryListMovie = new ArrayList<>();
         print.printMenu();
         verifyMenuOption();
     }
