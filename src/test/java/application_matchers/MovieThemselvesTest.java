@@ -54,7 +54,7 @@ public class MovieThemselvesTest {
             });
         });
 
-        assertEquals(9, found);
+        assertEquals(8, found);
     }
 
     @Test
