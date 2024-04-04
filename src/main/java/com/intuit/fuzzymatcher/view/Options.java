@@ -123,7 +123,7 @@ public class Options {
         Map<String, List<Match<Document>>> result =
                 userThemselves.match(user, usersToCompare, 5);
         printUser(user);
-        System.out.println(YELLOW_BOLD + "\n\nTop 5 Users found");
+        System.out.println(YELLOW_BOLD + "\n\nTop 5 Users found" + RESET);
         printResult(result);
         printMenu();
     }
@@ -158,9 +158,9 @@ public class Options {
                 match.getMatchedWith().getElements().forEach(element -> {
                     if (element.getValue() instanceof Object[]) {
                         Object[] arr = (Object[]) element.getValue();
-                        for (Object obj : arr) {
-                            output.append("- ").append(obj.toString()).append("\n");
-                        }
+                        output.append("- ")
+                                .append(Arrays.deepToString(arr).replace(",", " - "))
+                                .append("\n");
                     } else {
                         output.append("- ").append(element).append("\n");
                     }
