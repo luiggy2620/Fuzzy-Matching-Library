@@ -6,7 +6,8 @@ public class Print {
         System.out.println("Choose an option:\n" +
                 "1. Match with users\n" +
                 "2. Match with Movie\n" +
-                "3. Match user to Movie");
+                "3. Match user to Movie\n" +
+                "4. Exit");
         signToEnterData();
     }
 
@@ -155,4 +156,16 @@ public class Print {
         System.out.print("Max Age: ");
     }
 
+    public void printMovieAndUserSimilar(){
+        System.out.println("1. Do you want to see additional recommendations from users similar to you?");
+    }
+
+    public void printRecommendationsForYou(){
+        System.out.println("2. Do you want to see recommendations just for you?");
+    }
+
+    public void chooseOptionOneOrTwo(){
+        System.out.println("Please choose 1 or 2");
+        signToEnterData();
+    }
 }
