@@ -62,7 +62,7 @@ public class Document implements Matchable {
 
 
     public boolean hasIdentifier() {
-        return identifier == null;
+        return identifier != null;
     }
 
     public Set<Element> getPreProcessedElement() {

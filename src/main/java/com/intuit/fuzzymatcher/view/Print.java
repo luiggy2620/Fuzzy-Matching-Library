@@ -120,13 +120,39 @@ public class Print {
 
 
 
-    public void printToGetMovieTime() {
-        System.out.println("How long do you like to watch a movie (choose a range of 40-240)?");
-        signToEnterData();
+    public void printToGetMovieTime(int option) {
+        if (option == 1){
+            System.out.println("How long do you like to watch a movie (choose a range of 40-240)?");
+            signToEnterData();
+        }else {
+            System.out.println("What is the duration of the movie? (choose a range of 40-240)?");
+            signToEnterData();
+        }
     }
 
-    public void printErrorMovieTimeRange(int rangeOne, int rangeTwo) {
+    public void printErrorRange(int rangeOne, int rangeTwo) {
         System.out.println("Enter a number according to the range of " + rangeOne + " - " + rangeTwo);
         signToEnterData();
     }
+
+    public void printToGetNameMovie(){
+        System.out.print("Enter your details:\nName Movie: ");
+    }
+
+    public void printToGetDescriptionMovie(){
+        System.out.println("Description ");
+        signToEnterData();
+    }
+
+    public void printToGetAgeClassification() {
+        System.out.println("Enter the age rating of the movie (Min:3, Max:100)");
+    }
+    public void printToMinAge() {
+        System.out.print("Min Age: ");
+    }
+
+    public void printToMaxAge() {
+        System.out.print("Max Age: ");
+    }
+
 }

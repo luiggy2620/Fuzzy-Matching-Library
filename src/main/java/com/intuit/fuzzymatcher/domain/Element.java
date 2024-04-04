@@ -234,9 +234,7 @@ public class Element<T> implements Matchable {
 
     @Override
     public String toString() {
-        return "{" +
-                "'" + value + '\'' +
-                '}';
+        return "" + value;
     }
 
     @Override

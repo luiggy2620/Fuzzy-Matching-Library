@@ -1,10 +1,13 @@
 package com.intuit.fuzzymatcher.view;
 import com.intuit.fuzzymatcher.domain.Document;
-import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Match;
+import com.intuit.fuzzymatcher.matchers.MovieThemselves;
 import com.intuit.fuzzymatcher.matchers.UserThemselves;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
+import com.intuit.fuzzymatcher.models.Movie;
 import com.intuit.fuzzymatcher.models.User;
+import com.intuit.fuzzymatcher.util.data_loader.MovieLoader;
 import com.intuit.fuzzymatcher.util.data_loader.UserLoader;
 import com.intuit.fuzzymatcher.util.generators.IdentifierGenerator;
 
@@ -18,8 +21,11 @@ public class Options {
     Print print = new Print();
     List<CategoryFrequency> categoryFrequencies = new ArrayList<>();
     List<String> languagesList = new ArrayList<>();
+    List<String> categoryListMovie = new ArrayList<>();
     private final UserLoader userLoader = new UserLoader();
     private final UserThemselves userThemselves = new UserThemselves();
+    private MovieThemselves movieThemselves = new MovieThemselves();
+    private MovieLoader movieLoader = new MovieLoader();
 
     public static final String RESET = "\033[0m";  // Text Reset
 
@@ -94,9 +100,11 @@ public class Options {
     public static final String WHITE_BACKGROUND_BRIGHT = "\033[0;107m";   // WHITE
 
 
-    private int found = 0;
+    private int foundUser = 0;
+    private int foundMovie = 0;
 
     private final Map<Integer, String> categoryMap = new HashMap<>();
+
     {
         categoryMap.put(1, "Action");
         categoryMap.put(2, "Adventure");
@@ -115,6 +123,7 @@ public class Options {
     }
 
     private final Map<Integer, String> languageMap = new HashMap<>();
+
     {
         languageMap.put(1, "Arabic");
         languageMap.put(2, "Bengali");
@@ -135,18 +144,18 @@ public class Options {
         languageMap.put(17, "Other");
     }
 
-    public void printMenu(){
+    public void printMenu() {
         print.printMenu();
         verifyMenuOption();
     }
 
-    private void verifyMenuOption(){
+    private void verifyMenuOption() {
         if (scanner.hasNextInt()) {
             int options = scanner.nextInt();
-            if (options == 1){
+            if (options == 1) {
                 requestUserData();
-            } else if (options == 2){
-                matchWithMovie();
+            } else if (options == 2) {
+                requestMovieData();
             } else if (options == 3) {
                 matchUserToMovie();
             } else {
@@ -160,12 +169,12 @@ public class Options {
         }
     }
 
-    public void requestUserData(){
+    public void requestUserData() {
         String nameUser = askForUsername();
         Date birthday = parseDate(askForBirthdate());
         CategoryFrequency[] categoryFrequencies = getCategoryFrequencies();
         String[] languages = askForPreferredLanguages();
-        int rankOfTime = askForRankOfTime();
+        int rankOfTime = askForRankOfTime(1);
         User user = new User(new IdentifierGenerator().generateUniqueId(),
                 nameUser, birthday, categoryFrequencies, languages,
                 rankOfTime);
@@ -173,13 +182,14 @@ public class Options {
         Map<String, List<Match<Document>>> result =
                 userThemselves.match(user, usersToCompare, 5);
         printUser(user);
+        System.out.println(YELLOW_BOLD + "\n\nTop 5 Users found");
         printResult(result);
         printMenu();
     }
 
-    private void printUser(User user){
+    private void printUser(User user) {
         System.out.println();
-        System.out.println(PURPLE_BOLD +"User Details:");
+        System.out.println(PURPLE_BOLD + "User Details:");
         System.out.println("Name: " + user.getName());
         System.out.println("Date of Birth: " + user.getBirthdate());
         System.out.println("Preferred Categories:");
@@ -194,28 +204,32 @@ public class Options {
     }
 
     private void printResult(Map<String, List<Match<Document>>> result) {
-        System.out.println(YELLOW_BOLD + "\n\nTop 5 Users found");
         result.entrySet().forEach(entry -> {
             entry.getValue().forEach(match -> {
                 Document userDocument = match.getMatchedWith();
+                StringBuilder output = new StringBuilder();
                 if (userDocument.hasIdentifier()) {
                     System.out.println(GREEN_BOLD_BRIGHT + userDocument.getIdentifier()
                             + " | " + match.getScore().getResult() + " Of matching " + RESET);
                 } else {
-                    System.out.println(GREEN_BOLD_BRIGHT +match.getScore().getResult() + " Of matching " + RESET);
+                    System.out.println(GREEN_BOLD_BRIGHT + match.getScore().getResult() + " Of matching " + RESET);
                 }
                 match.getMatchedWith().getElements().forEach(element -> {
                     if (element.getValue() instanceof Object[]) {
-                        System.out.println(Arrays.deepToString((Object[]) element.getValue()));
+                        Object[] arr = (Object[]) element.getValue();
+                        for (Object obj : arr) {
+                            output.append("- ").append(obj.toString()).append("\n");
+                        }
                     } else {
-                        System.out.println(element);
+                        output.append("- ").append(element.toString()).append("\n");
                     }
                 });
-                System.out.println();
-                found++;
+                System.out.println(output.toString());
+                foundUser++;
             });
         });
     }
+
 
     public String[] askForPreferredLanguages() {
         askForLanguage();
@@ -240,26 +254,26 @@ public class Options {
         }
     }
 
-    private String returnChosenLanguage(){
+    private String returnChosenLanguage() {
         print.printToGetPreferredLanguage();
         return getLanguageChoice();
     }
 
     private String getLanguageChoice() {
-        try{
+        try {
             int language = scanner.nextInt();
             if (language >= 1 && language <= 16) {
                 String selectedLanguage = languageMap.get(language);
-                if (isLanguageSelected(selectedLanguage)){
+                if (isLanguageSelected(selectedLanguage)) {
                     print.printLanguageAlreadySelected(selectedLanguage, 1);
                     return getLanguageChoice();
                 } else {
                     return selectedLanguage;
                 }
-            } else if (language == 17){
+            } else if (language == 17) {
                 return askOtherLanguage(17);
             }
-        }catch (InputMismatchException e) {
+        } catch (InputMismatchException e) {
             print.printErrorNumberChose();
             scanner.nextLine();
             return getLanguageChoice();
@@ -294,15 +308,15 @@ public class Options {
         }
     }
 
-    private int askForRankOfTime() {
-        print.printToGetMovieTime();
+    private int askForRankOfTime(int option) {
+        print.printToGetMovieTime(option);
         while (true) {
             try {
                 int time = scanner.nextInt();
                 if (time >= 40 && time <= 240) {
                     return time;
                 } else {
-                    print.printErrorMovieTimeRange(40, 240);
+                    print.printErrorRange(40, 240);
                 }
             } catch (InputMismatchException e) {
                 print.printErrorNumberChose();
@@ -355,7 +369,7 @@ public class Options {
         }
     }
 
-    private String askForCategory(){
+    private String askForCategory() {
         print.printToGetPreferredCategory();
         return askCategory();
     }
@@ -366,7 +380,7 @@ public class Options {
             if (category >= 1 && category <= 14) {
                 String selectedCategory = categoryMap.get(category);
                 if (isCategorySelected(selectedCategory)) {
-                    print.printCategoryAlreadySelected(selectedCategory , 1);
+                    print.printCategoryAlreadySelected(selectedCategory, 1);
                     return askCategory();
                 } else {
                     print.printHowOftenUserSeeTheCategory(selectedCategory);
@@ -389,10 +403,10 @@ public class Options {
     private String askOtherCategory(int option) {
         print.printCategoryUserLike();
         String otherCategory = scanner.nextLine().trim();
-        if (isCategorySelected(otherCategory)){
+        if (isCategorySelected(otherCategory)) {
             print.printCategoryAlreadySelected(otherCategory, 15);
             return askOtherCategory(15);
-        }else {
+        } else {
             print.printHowOftenUserSeeTheCategory(otherCategory);
             return otherCategory;
         }
@@ -407,21 +421,21 @@ public class Options {
         return false;
     }
 
-    private String askForUsername(){
+    private String askForUsername() {
         print.printToGetUsername();
         return scanner.next();
     }
 
-    private String askForBirthdate(){
+    private String askForBirthdate() {
         print.printToGetBirthdate();
         return askBirthdayDate();
     }
 
-    private String askBirthdayDate(){
+    private String askBirthdayDate() {
         String birthdate = scanner.next();
-        if (isValidDateFormat(birthdate)){
+        if (isValidDateFormat(birthdate)) {
             return birthdate;
-        }else {
+        } else {
             print.printErrorBirthdate();
             return askBirthdayDate();
         }
@@ -438,27 +452,214 @@ public class Options {
     }
 
     public static boolean isValidDateFormat(String date) {
-        if (!date.matches("\\d{4}-\\d{2}-\\d{2}")) { return false; }
+        if (!date.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            return false;
+        }
 
         String[] parts = date.split("-");
         int year = Integer.parseInt(parts[0]);
         int month = Integer.parseInt(parts[1]);
         int day = Integer.parseInt(parts[2]);
 
-        if (year < 0) { return false; }
+        if (year < 0) {
+            return false;
+        }
 
-        if (month < 1 || month > 12) { return false; }
-        if (day < 1 || day > 31) { return false; }
+        if (month < 1 || month > 12) {
+            return false;
+        }
+        if (day < 1 || day > 31) {
+            return false;
+        }
         if (month == 2) {
             boolean isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
             return isLeapYear ? day <= 29 : day <= 28;
         }
-        if (month == 4 || month == 6 || month == 9 || month == 11) { return day <= 30; }
+        if (month == 4 || month == 6 || month == 9 || month == 11) {
+            return day <= 30;
+        }
         return true;
     }
 
-    private void matchWithMovie(){
-        System.out.println(2);
+    private void requestMovieData() {
+        String nameMovie = askForNameForMovie();
+        String description = askForDescriptionForMovie();
+        int durationMovie = askForRankOfTime(2);
+        String[] category = askForCategoryForMovie();
+        String[] languages = askForPreferredLanguages();
+        AgeClassification ageClassification = askForAgeClassification();
+        Movie movie = new Movie(new IdentifierGenerator().generateUniqueId(),
+                nameMovie, description, durationMovie, category, languages,
+                ageClassification);
+
+        List<Movie> movieToCompare = movieLoader.getMovies();
+        Map<String, List<Match<Document>>> result =
+                movieThemselves.match(movie, movieToCompare, 5);
+        printMovie(movie);
+        System.out.println(YELLOW_BOLD + "\n\nTop 5 Movie found");
+        printResult(result);
+        printMenu();
+    }
+
+    private void printMovie(Movie movie) {
+        System.out.println();
+        System.out.println(PURPLE_BOLD + "Movie Details:");
+        System.out.println("Title: " + movie.getName());
+        System.out.println("Description: " + movie.getDescription());
+        System.out.println("Duration Movie: " + movie.getDurationTime());
+        System.out.println("Preferred Languages:");
+        for (String categories : movie.getCategory()) {
+            System.out.println("- " + categories);
+        }
+        for (String languages : movie.getLanguages()) {
+            System.out.println("- " + languages);
+        }
+        System.out.println("Age Classification: \nMin Age: " + movie.getAgeClassification().getMinAge()
+                + "\nMax Age: " + movie.getAgeClassification().getMaxAge());
+
+    }
+
+
+    private AgeClassification askForAgeClassification() {
+        print.printToGetAgeClassification();
+        return getValidAgeClassification();
+    }
+
+    private AgeClassification getValidAgeClassification() {
+        int minAge = askForMinAge();
+        int maxAge = askForMaxAge();
+        while (!isValidAgeRange(minAge, maxAge)) {
+            print.printErrorRange(minAge, maxAge);
+            minAge = askForMinAge();
+            maxAge = askForMaxAge();
+        }
+        return new AgeClassification(minAge, maxAge);
+    }
+
+    private int askForMinAge() {
+        print.printToMinAge();
+        return getValidAgeInput();
+    }
+
+    private int askForMaxAge() {
+        print.printToMaxAge();
+        return getValidAgeInput();
+    }
+
+    private int getValidAgeInput() {
+        while (true) {
+            try {
+                int age = scanner.nextInt();
+                if (isValidAge(age)) {
+                    return age;
+                } else {
+                    print.printErrorNumberChose();
+                }
+            } catch (InputMismatchException e) {
+                print.printErrorNumberChose();
+                scanner.next();
+            }
+        }
+    }
+
+    private boolean isValidAge(int age) {
+        return age >= 3 && age <= 100;
+    }
+
+    private boolean isValidAgeRange(int minAge, int maxAge) {
+        return isValidAge(minAge) && isValidAge(maxAge) && minAge <= maxAge;
+    }
+
+    public String[] askForCategoryForMovie() {
+        askForCategoryMovie();
+        return categoryListMovie.toArray(new String[0]);
+    }
+
+    private void askForCategoryMovie() {
+        do {
+            String categoryMovieChoice = askForPreferredCategory();
+            categoryListMovie.add(categoryMovieChoice);
+        } while (askForMoreCategoryMovie());
+    }
+
+    private boolean askForMoreCategoryMovie(){
+        print.printAddMoreAsk("category Movie");
+        scanner.nextLine();
+        while (true) {
+            try {
+                int response = scanner.nextInt();
+                if (response == 1 || response == 2) {
+                    return response == 1;
+                } else {
+                    print.printErrorYesOrNo();
+                }
+            } catch (InputMismatchException e) {
+                print.printErrorYesOrNo();
+                scanner.nextLine();
+            }
+        }
+    }
+
+    private String askForPreferredCategory() {
+        print.printToGetPreferredCategory();
+        return getCategoryChoiceForMovie();
+    }
+
+    private String getCategoryChoiceForMovie() {
+        try {
+            int category = scanner.nextInt();
+            if (category >= 1 && category <= 14) {
+                String selectedCategory = categoryMap.get(category);
+                if (isCategoryMovieSelected(selectedCategory)) {
+                    print.printCategoryAlreadySelected(selectedCategory, 1);
+                    return getCategoryChoiceForMovie();
+                } else {
+                    return selectedCategory;
+                }
+            } else if (category == 15) {
+                return askAnotherCategoryForMovies(15);
+            } else {
+                print.printInvalidOption();
+                return getCategoryChoiceForMovie();
+            }
+        } catch (InputMismatchException e) {
+            print.printErrorNumberChose();
+            scanner.nextLine();
+            return getCategoryChoiceForMovie();
+        }
+    }
+
+    private String askAnotherCategoryForMovies(int option) {
+        print.printCategoryUserLike();
+        String otherCategory = scanner.nextLine().trim();
+        if (isCategoryMovieSelected(otherCategory)) {
+            print.printCategoryAlreadySelected(otherCategory, 15);
+            return askAnotherCategoryForMovies(15);
+        } else {
+            return otherCategory;
+        }
+    }
+
+    private boolean isCategoryMovieSelected(String language) {
+        for (String s : categoryListMovie) {
+            if (s.equalsIgnoreCase(language)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String askForNameForMovie() {
+        print.printToGetNameMovie();
+        scanner.nextLine();
+        String nameMovie = scanner.nextLine();
+        return nameMovie;
+    }
+
+    private String askForDescriptionForMovie() {
+        print.printToGetDescriptionMovie();
+        String description = scanner.nextLine();
+        return description;
     }
 
     private void matchUserToMovie(){
