@@ -32,7 +32,15 @@ public class Document implements Matchable {
         this.threshold = threshold;
     }
 
+    private Document(String key, Set<Element> elements, double threshold, String identifier) {
+        this.key = key;
+        this.elements = elements;
+        this.threshold = threshold;
+        this.identifier = identifier;
+    }
+
     private String key;
+    private String identifier;
     private Set<Element> elements;
     private Set<Element> preProcessedElement;
     private double threshold;
@@ -46,6 +54,15 @@ public class Document implements Matchable {
 
     public Set<Element> getElements() {
         return elements;
+    }
+
+    public String getIdentifier() {
+        return identifier == null ? key : identifier;
+    }
+
+
+    public boolean hasIdentifier() {
+        return identifier != null;
     }
 
     public Set<Element> getPreProcessedElement() {
@@ -127,6 +144,7 @@ public class Document implements Matchable {
     public static class Builder {
         private String key;
         private Set<Element> elements;
+        private String identifier;
         private double threshold = 0.5;
 
         public Builder(String key) {
@@ -135,6 +153,11 @@ public class Document implements Matchable {
 
         public Builder setThreshold(double threshold) {
             this.threshold = threshold;
+            return this;
+        }
+
+        public Builder setIdentifier(String identifier) {
+            this.identifier = identifier;
             return this;
         }
 
@@ -147,9 +170,15 @@ public class Document implements Matchable {
         }
 
         public Document createDocument() {
-            Document doc = new Document(key, elements, threshold);
-            doc.elements.stream().forEach(element -> element.setDocument(doc));
-            return doc;
+            if (identifier == null) {
+                Document doc = new Document(key, elements, threshold);
+                doc.elements.stream().forEach(element -> element.setDocument(doc));
+                return doc;
+            } else {
+                Document doc = new Document(key, elements, threshold, identifier);
+                doc.elements.stream().forEach(element -> element.setDocument(doc));
+                return doc;
+            }
         }
     }
 

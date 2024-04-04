@@ -70,6 +70,7 @@ public class MovieParser {
      */
     public Document movieToDocumentForUsers(Movie movie) {
         Document document = new Document.Builder("movie-" + movie.getId())
+                .setIdentifier(movie.getName())
                 .addElement(new Element.Builder<Integer>().setValue(movie.getDurationTime())
                         .setType(NUMBER_IN_RANGE)
                         .createElement())

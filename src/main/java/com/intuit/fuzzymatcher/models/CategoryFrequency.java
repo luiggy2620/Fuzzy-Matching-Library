@@ -15,6 +15,6 @@ public class CategoryFrequency {
 
     @Override
     public String toString() {
-        return category + "(" + frequency + ")";
+        return category + ": " + frequency;
     }
 }

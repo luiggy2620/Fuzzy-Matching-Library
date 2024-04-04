@@ -38,6 +38,7 @@ public class UserParser {
      */
     public Document userToDocument(User user) {
         Document document = new Document.Builder("user-" + user.getId())
+                .setIdentifier(user.getName())
                 .addElement(new Element.Builder<Date>().setValue(user.getBirthdate())
                         .setType(DATE)
                         .setWeight(2)
@@ -82,6 +83,7 @@ public class UserParser {
      */
     public Document userToDocumentForMovie(User user) {
         Document document = new Document.Builder("user-" + user.getId())
+                .setIdentifier(user.getName())
                 .addElement(new Element.Builder<CategoryFrequency[]>().setValue(user.getCategoryFrequencyList())
                         .setType(ARRAY_OF_STRINGS)
                         .setPreProcessingFunction(justCategoriesPreprocessor())
@@ -123,7 +125,7 @@ public class UserParser {
      */
     public User documentToUser(Document document) {
         int id = identifierGenerator.generateUniqueId();
-        String name = "similar-user-" + id;
+        String name = document.getIdentifier();
 
         document.getElements().forEach(element -> {
             Object value = element.getValue();

@@ -53,7 +53,8 @@ public class MoviesByUser {
      */
     public Map<String, List<Match<Document>>> matchUsingAnotherUser(User user, List<Movie> movies) {
         Map<String, List<Match<Document>>> result = userThemselves.match(user, userLoader.getUsers(), 5);
-        List<User> similarUsers = userParser.resultMatchingToUsers(result);
+        List<User> similarUsers = new ArrayList<>(List.of(user));
+        similarUsers.addAll(userParser.resultMatchingToUsers(result));
 
         return match(similarUsers, movies);
     }
@@ -97,7 +98,8 @@ public class MoviesByUser {
      */
     public Map<String, List<Match<Document>>> matchUsingAnotherUser(User user, List<Movie> movies, int limit) {
         Map<String, List<Match<Document>>> result = userThemselves.match(user, userLoader.getUsers(), 5);
-        List<User> similarUsers = userParser.resultMatchingToUsers(result);
+        List<User> similarUsers = new ArrayList<>(List.of(user));
+        similarUsers.addAll(userParser.resultMatchingToUsers(result));
 
         return match(similarUsers, movies, limit);
     }
