@@ -1,4 +1,9 @@
-# Analysis - Comparison of Matching Algorithms
+# 👁‍🗨 Program flow analysis
+👇👇👇👇👇 </br>
+<a href="https://miro.com/welcomeonboard/c2NZanltS3V3eWVHSjJia3RPQktGblFENHRzYnVXR3pOY1pMajJmTGJueGxPdVRBUW5oUmVaTUdNUTEyVGhYY3wzNDU4NzY0NTU1MzcyNzg5OTI2fDI=?share_link_id=923203419544">Click here to go to the analysis</a> </br>
+👆👆👆👆👆
+
+# 🔎 Analysis - Comparison of Matching Algorithms
 
 To make the comparison between complexity and precision of the score, the matching that are for text will be taken, such as TEXT and NAME.
 
