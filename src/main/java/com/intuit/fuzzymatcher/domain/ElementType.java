@@ -48,9 +48,9 @@ public enum ElementType {
                 return arrayPreprocessing();
             case NUMBER_IN_RANGE:
                 return numberInRangePreprocessing();
-            case CATEGORY_FREQUENCY:
             case AGE_CLASSIFICATION:
                 return ageRangePreprocessing();
+            case CATEGORY_FREQUENCY:
             default:
                 return none();
         }
