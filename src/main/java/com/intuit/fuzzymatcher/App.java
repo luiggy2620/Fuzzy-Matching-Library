@@ -2,9 +2,11 @@ package com.intuit.fuzzymatcher;
 
 import static com.intuit.fuzzymatcher.domain.ElementType.AGE_CLASSIFICATION;
 import static com.intuit.fuzzymatcher.domain.ElementType.AGE_RANGE;
+import static com.intuit.fuzzymatcher.domain.ElementType.NUMBER_IN_RANGE;
 import static com.intuit.fuzzymatcher.domain.ElementType.TEXT;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.ageGenerateTokens;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.userAgeGenerateTokens;
+import static com.intuit.fuzzymatcher.function.TokenizerFunction.generateTokens;
 
 import java.util.Date;
 import java.time.LocalDate;
@@ -76,12 +78,13 @@ User userRef = new User(
                         .setValue(userRef.getBirthdate())
                         .setType(AGE_RANGE)
                         .setPreProcessingFunction(userAgeRangePreprocessing())
-                        .setTokenizerFunction(userAgeGenerateTokens())
+                        .setTokenizerFunction(generateTokens())
                         .createElement())
                 .createDocument();
+                System.out.println(toCompare.getElements());
 
         AgeClassification[] ageClassifications = new AgeClassification[]{
-                new AgeClassification(3, 6),
+                new AgeClassification(1, 6),
                 new AgeClassification(1, 4),
                 new AgeClassification(0, 100),
                 new AgeClassification(13, 18)

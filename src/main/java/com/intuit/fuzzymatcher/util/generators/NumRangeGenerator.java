@@ -33,6 +33,9 @@ public class NumRangeGenerator {
             min++;
         }
 
+        for(int i =0;i<totalRange;i++){
+            System.out.println(numbers[i]);
+        }
         return numbers;
     }
 }

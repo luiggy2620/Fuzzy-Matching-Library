@@ -120,7 +120,7 @@ public class TokenizerFunction {
 
     public static Function<Element<String[]>, Stream<Token<Integer>>> userAgeGenerateTokens() {
         return (element) -> Arrays.stream(element.getPreProcessedValue())
-                .mapToInt(Integer::parseInt)
-                .mapToObj(token -> new Token<Integer>(token, element));
+        .mapToInt(Integer::parseInt)
+        .mapToObj(token -> new Token<Integer>(token, element));
     }
 }

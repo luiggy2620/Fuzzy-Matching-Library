@@ -235,9 +235,13 @@ public class PreProcessFunction<T> {
     public static Function<Date, String[]> userAgeRangePreprocessing(int range) {
         return (age) -> {
             LocalDate birth = age.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            System.out.println(birth + "qwe" + age);
             LocalDate actualDate = LocalDate.now();
+            System.out.println(actualDate);
             Period period = Period.between(birth, actualDate);
+            System.out.println(period);
             int actualAge = period.getYears();
+            System.out.println("DJ KADNKJD" + actualAge);
             return NumRangeGenerator.generateInt(actualAge, range);
         };
     }
