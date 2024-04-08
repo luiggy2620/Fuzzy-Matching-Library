@@ -7,6 +7,7 @@ import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
 import com.intuit.fuzzymatcher.matching_algorithms.CategoryFrequencyMatcher;
 import com.intuit.fuzzymatcher.matching_algorithms.JaroWinkler;
+import com.intuit.fuzzymatcher.matching_algorithms.LevenshteinDistance;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
 
 import java.util.*;
@@ -51,10 +52,13 @@ public class TokenRepo {
         Set<Element> matchElements;
         CategoryFrequencyMatcher categoryFrequencyMatcher;
         JaroWinkler jaroWinkler;
+        LevenshteinDistance levenshteinDistance;
 
         private final Double AGE_PCT_OF = 10D;
         private final Double DATE_PCT_OF = 15777e7D; // 5 years of range
         private final Double TEXT_JARO_THRESHOLD = 0.65;
+        private final double TEXT_LEVENSHTEIN_THRESHOLD = 0.7;
+
 
 
         Repo(MatchType matchType) {
@@ -68,11 +72,18 @@ public class TokenRepo {
                     jaroWinkler = new JaroWinkler();
                     categoryFrequencyMatcher = new CategoryFrequencyMatcher();
                     tokenElementSet = new ConcurrentHashMap<>();
+                case MOVIE_SEQUELS: 
+                    levenshteinDistance = new LevenshteinDistance();
+                    tokenElementSet = new ConcurrentHashMap<>();
+                    break;
             }
         }
 
         void put(Token token, Element element) {
             switch (matchType) {
+                case MOVIE_SEQUELS: 
+                    tokenElementSet.put(token.getValue(), Collections.singleton(element));
+                    break;
                 case NEAREST_NEIGHBORS:
                     tokenBinaryTree.add(token.getValue());
                 case EQUALITY:
@@ -81,6 +92,8 @@ public class TokenRepo {
                     Set<Element> elements = tokenElementSet.getOrDefault(token.getValue(), new HashSet<>());
                     elements.add(element);
                     tokenElementSet.put(token.getValue(), elements);
+                
+                    break;
             }
         }
 
@@ -138,7 +151,13 @@ public class TokenRepo {
                         }
                     }
                     return matchElements;
-            }
+                case MOVIE_SEQUELS:
+                    LevenshteinDistance levenshteinDistance = new LevenshteinDistance();
+                    return tokenElementSet.entrySet().stream()
+                            .filter(entry -> levenshteinDistance.compare(token.getValue().toString(), entry.getKey().toString()) <= 2)
+                            .flatMap(entry -> entry.getValue().stream())
+                            .collect(Collectors.toSet());                                
+                }
             return null;
         }
     }

@@ -120,7 +120,7 @@ public class MoviesByUserTest {
             });
         });
 
-        assertEquals(90, found);
+        assertEquals(104, found);
     }
 
     @Test

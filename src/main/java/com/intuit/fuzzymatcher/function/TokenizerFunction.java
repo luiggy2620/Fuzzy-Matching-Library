@@ -3,11 +3,18 @@ package com.intuit.fuzzymatcher.function;
 import com.intuit.fuzzymatcher.domain.Element;
 import com.intuit.fuzzymatcher.domain.Token;
 import com.intuit.fuzzymatcher.exception.MatchException;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.util.Utils;
+import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
+import com.intuit.fuzzymatcher.util.parsers.ActualAgeParser;
+
 import org.apache.commons.codec.language.Soundex;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -92,4 +99,32 @@ public class TokenizerFunction {
                         new Token<>(item.getCategory(), elem)
                 );
     }
+
+    public static Function<Element<AgeClassification>, Stream<Token<Integer>>> ageGenerateTokens() {
+        return (element) -> {
+            int minAge = element.getPreProcessedValue().getMinAge();
+            int maxAge = element.getPreProcessedValue().getMaxAge();
+            List<Token<Integer>> tokens = new ArrayList<>();
+
+            for (int i = minAge; i <= maxAge; i++) {
+                tokens.add(new Token<>(i, element));
+            }
+
+            return tokens.stream();
+        };
+    }
+
+    public static Function<Element<Date>, Stream<Token<Integer>>> userAgeRangeTokens() {
+        return (element) -> {
+            int actualAge = new ActualAgeParser().getActualAge(element.getPreProcessedValue());
+            int[] numRange = NumRangeGenerator.generateInt(actualAge);
+            List<Token<Integer>> tokens = new ArrayList<>();
+            for (int age : numRange) {
+                tokens.add(new Token<>(age, element));
+            }
+            
+            return tokens.stream();
+        };
+    }
+    
 }

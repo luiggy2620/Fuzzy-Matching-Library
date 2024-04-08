@@ -6,7 +6,6 @@ import java.util.function.Function;
 import static com.intuit.fuzzymatcher.domain.MatchType.*;
 import static com.intuit.fuzzymatcher.function.PreProcessFunction.*;
 import static com.intuit.fuzzymatcher.function.TokenizerFunction.*;
-import static com.intuit.fuzzymatcher.function.TokenizerFunction.categoryTokenizer;
 
 /**
  * Enum to define different types of Element.
@@ -25,7 +24,10 @@ public enum ElementType {
     NUMBER_IN_RANGE, // implemented by our group
     ARRAY_OF_STRINGS, // implemented by our group
     CATEGORY_FREQUENCY, // implemented by our group
-    TEXT_JARO_WINKLER; // implemented by our group
+    TEXT_JARO_WINKLER,
+    SEQUELS,
+    USER_AGE, // implemented by our group
+    AGE_CLASSIFICATION;
 
     protected Function getPreProcessFunction() {
         switch (this) {
@@ -33,6 +35,7 @@ public enum ElementType {
                 return namePreprocessing();
             case TEXT_JARO_WINKLER:
             case TEXT:
+            case SEQUELS:
                 return removeSpecialChars();
             case ADDRESS:
                 return addressPreprocessing();
@@ -45,8 +48,11 @@ public enum ElementType {
                 return numberPreprocessing();
             case ARRAY_OF_STRINGS:
                 return arrayPreprocessing();
+            case AGE_CLASSIFICATION:
+                return ageRangePreprocessing();
             case NUMBER_IN_RANGE:
                 return numberInRangePreprocessing();
+            case USER_AGE:
             case CATEGORY_FREQUENCY:
             default:
                 return none();
@@ -59,6 +65,7 @@ public enum ElementType {
                 return wordSoundexEncodeTokenizer();
             case TEXT_JARO_WINKLER:
             case TEXT:
+            case SEQUELS:
                 return wordTokenizer();
             case ADDRESS:
                 return wordSoundexEncodeTokenizer();
@@ -66,11 +73,15 @@ public enum ElementType {
                 return triGramTokenizer();
             case PHONE:
                 return decaGramTokenizer();
+            case AGE_CLASSIFICATION:
+                return ageGenerateTokens();
             case ARRAY_OF_STRINGS:
             case NUMBER_IN_RANGE:
                 return generateTokens();
             case CATEGORY_FREQUENCY:
                 return categoryTokenizer();
+            case USER_AGE:
+                return userAgeRangeTokens();
             default:
                 return valueTokenizer();
         }
@@ -80,9 +91,13 @@ public enum ElementType {
         switch (this) {
             case TEXT_JARO_WINKLER:
                 return JARO_WINKLER;
+            case SEQUELS:
+                return MOVIE_SEQUELS;
             case NUMBER:
             case DATE:
             case AGE:
+            case AGE_CLASSIFICATION:
+            case USER_AGE:
                 return NEAREST_NEIGHBORS;
             default:
                 return EQUALITY;

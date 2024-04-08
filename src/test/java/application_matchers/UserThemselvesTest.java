@@ -57,7 +57,7 @@ public class UserThemselvesTest {
             });
         });
 
-        assertEquals(4, found);
+        assertEquals(8, found);
     }
 
     @Test

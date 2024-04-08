@@ -23,5 +23,15 @@ public class NumRangeGenerator {
 
         return numbers;
     }
+    public static int[] generateInt(int num) {
+        int totalRange = 3;
+        int min = num - 1;
+        int[] numbers = new int[totalRange];
+        for (int i = 0; i < totalRange; i++) {
+            numbers[i] = min;
+            min++;
+        }
 
+        return numbers;
+    }
 }

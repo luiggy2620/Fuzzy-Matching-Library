@@ -40,7 +40,7 @@ public class UserParser {
         Document document = new Document.Builder("user-" + user.getId())
                 .setIdentifier(user.getName())
                 .addElement(new Element.Builder<Date>().setValue(user.getBirthdate())
-                        .setType(DATE)
+                        .setType(USER_AGE)
                         .setWeight(2)
                         .createElement())
                 .addElement(new Element.Builder<CategoryFrequency[]>().setValue(user.getCategoryFrequencyList())

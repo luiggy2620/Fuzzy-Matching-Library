@@ -1,13 +1,21 @@
 package com.intuit.fuzzymatcher.function;
 
 import com.intuit.fuzzymatcher.component.Dictionary;
+import com.intuit.fuzzymatcher.models.AgeClassification;
 import com.intuit.fuzzymatcher.models.CategoryFrequency;
 import com.intuit.fuzzymatcher.util.Utils;
 import com.intuit.fuzzymatcher.util.generators.NumRangeGenerator;
+import com.intuit.fuzzymatcher.util.parsers.DateParser;
+
 import org.apache.commons.lang3.StringUtils;
 
 import java.lang.reflect.Array;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.ZoneId;
 import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -220,5 +228,13 @@ public class PreProcessFunction<T> {
 
             return categories;
         };
+    }
+
+    public static Function<AgeClassification, AgeClassification> ageRangePreprocessing() {
+        return (ageClassification) -> ageClassification;
+    }
+
+    public static Function<Date, Date> userAgeRangePreprocessing() {
+        return (age) -> age;
     }
 }
